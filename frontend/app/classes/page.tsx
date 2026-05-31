@@ -1,35 +1,35 @@
 import Link from "next/link";
-
-const classes = [
-  ["College Algebra", "algebra"],
-  ["Trigonometry", "trigonometry"],
-  ["Calculus I", "calculus-1"],
-  ["Calculus II", "calculus-2"],
-  ["Calculus III", "calculus-3"],
-  ["Linear Algebra", "linear-algebra"],
-  ["Differential Equations", "differential-equations"],
-];
+import { courses } from "@/data/courseData";
 
 export default function ClassesPage() {
   return (
     <main className="min-h-screen bg-slate-950 text-white p-10">
-      <h1 className="text-4xl font-bold">Classes</h1>
+      <div className="max-w-6xl mx-auto">
+        <p className="text-blue-400 font-semibold">Courses</p>
 
-      <p className="mt-3 text-slate-400">
-        Choose a course to view the weekly syllabus, homework, quizzes, and tutor help.
-      </p>
+        <h1 className="text-5xl font-bold mt-2">Classes</h1>
 
-      <div className="mt-8 grid md:grid-cols-2 gap-5">
-        {classes.map(([name, slug]) => (
-          <Link
-            key={slug}
-            href={`/classes/${slug}`}
-            className="rounded-xl bg-slate-900 p-6 hover:bg-slate-800 transition"
-          >
-            <h2 className="text-2xl font-semibold">{name}</h2>
-            <p className="mt-2 text-slate-400">View syllabus →</p>
-          </Link>
-        ))}
+        <p className="mt-4 text-slate-400 text-lg">
+          Choose a course to view lessons, homework, quizzes, and tutor help.
+        </p>
+
+        <div className="mt-10 grid md:grid-cols-2 gap-6">
+          {courses.map((course) => (
+            <Link
+              key={course.slug}
+              href={`/classes/${course.slug}`}
+              className="rounded-xl bg-slate-900 border border-slate-800 p-6 hover:bg-slate-800 transition"
+            >
+              <h2 className="text-2xl font-semibold">{course.name}</h2>
+
+              <p className="mt-3 text-slate-400">{course.description}</p>
+
+              <p className="mt-4 text-blue-400 font-semibold">
+                View syllabus →
+              </p>
+            </Link>
+          ))}
+        </div>
       </div>
     </main>
   );
