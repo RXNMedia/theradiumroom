@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 
@@ -81,7 +81,7 @@ export default function QuizSet({
 
               <input
                 className="mt-6 w-full rounded-xl p-4 bg-white text-black placeholder-slate-500"
-                placeholder="Enter your answer..."
+                placeholder="Enter your answer, like 2x or x^2 + 1"
                 value={answers[problem.id] || ""}
                 onChange={(e) =>
                   setAnswers((prev) => ({
