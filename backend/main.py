@@ -1,18 +1,68 @@
-﻿from fastapi import FastAPI
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import sympy as sp
 import requests
 
+from sympy.parsing.sympy_parser import (
+    parse_expr,
+    standard_transformations,
+    implicit_multiplication_application,
+    convert_xor,
+)
+
 app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:3001"],
+    allow_origins=[
+        "http://localhost:3000",
+        "http://localhost:3001",
+        "http://localhost:3010",
+        "https://theradiumroom.rxnmedia.com",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+transformations = standard_transformations + (
+    implicit_multiplication_application,
+    convert_xor,
+)
+
+def clean_math_input(value: str) -> str:
+    value = value.strip()
+
+    replacements = {
+        "²": "^2",
+        "³": "^3",
+        "⁴": "^4",
+        "⁵": "^5",
+        "⁶": "^6",
+        "⁷": "^7",
+        "⁸": "^8",
+        "⁹": "^9",
+        "−": "-",
+        "–": "-",
+        "—": "-",
+        "×": "*",
+        "÷": "/",
+    }
+
+    for old, new in replacements.items():
+        value = value.replace(old, new)
+
+    return value
+
+def parse_math(value: str):
+    cleaned = clean_math_input(value)
+
+    return parse_expr(
+        cleaned,
+        transformations=transformations,
+        evaluate=True,
+    )
 
 class TutorRequest(BaseModel):
     question: str
@@ -23,22 +73,32 @@ class GradeRequest(BaseModel):
 
 @app.get("/")
 def home():
-    return {"status": "Physics Math Tutor backend is running"}
+    return {"status": "The Radium Room backend is running"}
 
 @app.post("/grade")
 def grade(req: GradeRequest):
     try:
-        student = sp.sympify(req.student_answer)
-        correct = sp.sympify(req.correct_answer)
+        student = parse_math(req.student_answer)
+        correct = parse_math(req.correct_answer)
+
         is_correct = sp.simplify(student - correct) == 0
-        return {"correct": bool(is_correct)}
+
+        return {
+            "correct": bool(is_correct),
+            "student_simplified": str(sp.simplify(student)),
+            "correct_simplified": str(sp.simplify(correct)),
+        }
+
     except Exception as e:
-        return {"correct": False, "error": str(e)}
+        return {
+            "correct": False,
+            "error": str(e),
+        }
 
 @app.post("/tutor")
 def tutor(req: TutorRequest):
     prompt = f'''
-You are a concise math tutor.
+You are a concise math tutor for The Radium Room.
 
 Answer in exactly 3 short sentences.
 Do not include thinking.
@@ -52,11 +112,11 @@ Question:
     response = requests.post(
         "http://localhost:11434/api/generate",
         json={
-            "model": "gemma3:4b",
+            "model": "gemma3:1b",
             "prompt": prompt,
             "stream": False,
             "options": {
-                "num_predict": 120,
+                "num_predict": 80,
                 "temperature": 0.1
             }
         },
