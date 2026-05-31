@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 const courseSlug = "calculus-1";
 
@@ -18,6 +21,14 @@ const weeks = [
 ];
 
 export default function CoursePage() {
+  const [week1Completed, setWeek1Completed] = useState(false);
+
+  useEffect(() => {
+    setWeek1Completed(
+      localStorage.getItem("calculus-1-week-1-completed") === "true"
+    );
+  }, []);
+
   return (
     <main className="min-h-screen bg-slate-950 text-white p-10">
       <div className="max-w-6xl mx-auto">
@@ -38,7 +49,15 @@ export default function CoursePage() {
               <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
                   <p className="text-sm text-slate-500">Week {item.week}</p>
+
+                  {item.week === 1 && week1Completed && (
+                    <p className="mt-2 inline-block rounded-full bg-green-500/20 px-3 py-1 text-sm text-green-300">
+                      Completed
+                    </p>
+                  )}
+
                   <h2 className="text-2xl font-semibold mt-1">{item.title}</h2>
+
                   <p className="text-slate-400 mt-2">
                     Lesson, homework, quiz, and tutor help.
                   </p>
