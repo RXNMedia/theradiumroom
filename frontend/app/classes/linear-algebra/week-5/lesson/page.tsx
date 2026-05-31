@@ -1,25 +1,25 @@
-export default function Page() {
+import LessonPageTemplate from "@/components/LessonPageTemplate";
+
+export default function LessonPage() {
   return (
-    <main className="min-h-screen bg-slate-950 text-white p-10">
-      <div className="max-w-4xl mx-auto">
-        <p className="text-blue-400 font-semibold">Linear Algebra - Week 5</p>
-
-        <h1 className="text-5xl font-bold mt-2">
-          Lesson
-        </h1>
-
-        <p className="mt-4 text-slate-400 text-lg">
-          This is the Lesson page for Linear Algebra, Week 5.
-        </p>
-
-        <section className="mt-10 rounded-xl bg-slate-900 border border-slate-800 p-6">
-          <h2 className="text-2xl font-semibold">Coming Soon</h2>
-
-          <p className="mt-4 text-slate-300 leading-7">
-            We will add the full Linear Algebra Week 5 Lesson content here.
-          </p>
-        </section>
-      </div>
-    </main>
+    <LessonPageTemplate
+      title="Week 5 Lesson"
+      subtitle="Linear Algebra • Week 5"
+      intro="This lesson page is ready for course content."
+      sections={[
+        {
+          heading: "Overview",
+          body: "This section will introduce the main concepts for Linear Algebra Week 5.",
+        },
+        {
+          heading: "Key Ideas",
+          body: "Important formulas, definitions, and worked examples will go here.",
+        },
+        {
+          heading: "Practice",
+          body: "After studying this lesson, continue to the homework and quiz pages.",
+        },
+      ]}
+    />
   );
 }
