@@ -18,9 +18,9 @@ export default function Navbar() {
       </nav>
 
       <div className="rr-quote">
-        -thing in life is to be feared, it is only to be understood.-
+        "Nothing in life is to be feared, it is only to be understood."
         <br />
-        <span>-arie Curie</span>
+        <span>- Marie Curie</span>
       </div>
     </aside>
   );

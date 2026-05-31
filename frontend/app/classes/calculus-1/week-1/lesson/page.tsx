@@ -1,26 +1,27 @@
-import LessonPageTemplate from "@/components/LessonPageTemplate";
+import Link from "next/link";
 
-export default function LessonPage() {
+export default function Navbar() {
   return (
-    <LessonPageTemplate
-      title="Limits and Continuity"
-      subtitle="Calculus I -eek 1"
-      intro="This lesson introduces limits, one-sided limits, and continuity."
-      sections={[
-        {
-          heading: "Big Idea",
-          body: "A limit describes what a function approaches as x gets close to a value. The function does not always need to be defined at that exact value.",
-        },
-        {
-          heading: "Key Example",
-          body: "Evaluate the limit as x approaches 2 of (x^2 - 4) / (x - 2).\n\nIf you plug in x = 2 directly, you get 0 / 0. That means we simplify first.\n\nx^2 - 4 = (x - 2)(x + 2)\n\nAfter canceling (x - 2), the expression becomes x + 2. Now plug in x = 2.\n\n2 + 2 = 4",
-        },
-        {
-          heading: "What You Should Know",
-          body: "- limit is about what a function approaches.\n- / 0 usually means simplify first.\n-actoring is often useful in limit problems.\n-ontinuity means the graph has no break at that point.",
-        },
-      ]}
-    />
+    <aside className="rr-sidebar">
+      <div className="rr-logo-small">THE</div>
+      <div className="rr-logo">
+        RADIUM
+        <br />
+        ROOM
+      </div>
+
+      <nav className="rr-nav">
+        <Link className="active" href="/">Home</Link>
+        <Link href="/classes">Classes</Link>
+        <Link href="/tutor">Tutor</Link>
+        <Link href="/progress">Progress</Link>
+      </nav>
+
+      <div className="rr-quote">
+        "Nothing in life is to be feared, it is only to be understood."
+        <br />
+        <span>- Marie Curie</span>
+      </div>
+    </aside>
   );
 }
-
