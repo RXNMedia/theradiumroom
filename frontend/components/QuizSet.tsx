@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 
@@ -29,7 +29,7 @@ export default function QuizSet({
     const newResults: Record<number, boolean> = {};
 
     for (const problem of problems) {
-      const res = await fetch("http://localhost:8000/grade", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/grade`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -93,7 +93,7 @@ export default function QuizSet({
 
               {results[problem.id] !== undefined && (
                 <div className="mt-4 rounded-xl bg-slate-950 border border-slate-800 p-4">
-                  {results[problem.id] ? "✅ Correct" : "❌ Incorrect"}
+                  {results[problem.id] ? "âœ… Correct" : "âŒ Incorrect"}
                 </div>
               )}
             </section>

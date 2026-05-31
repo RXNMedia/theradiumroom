@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 
@@ -20,7 +20,7 @@ export default function TutorBox({
     setResponse("");
 
     try {
-      const res = await fetch("http://localhost:8000/tutor", {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tutor`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

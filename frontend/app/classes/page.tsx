@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { courses } from "@/data/courseData";
 
 export default function ClassesPage() {
@@ -25,7 +25,7 @@ export default function ClassesPage() {
               <p className="mt-3 text-slate-400">{course.description}</p>
 
               <p className="mt-4 text-blue-400 font-semibold">
-                View syllabus →
+                View syllabus â†’
               </p>
             </Link>
           ))}

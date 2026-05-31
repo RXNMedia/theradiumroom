@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 
@@ -49,7 +49,7 @@ export default function ProgressPage() {
 
           <div className="rounded-xl bg-slate-900 border border-slate-800 p-6">
             <h2 className="text-2xl font-semibold">Weak Topics</h2>
-            <p className="mt-4 text-4xl font-bold">—</p>
+            <p className="mt-4 text-4xl font-bold">â€”</p>
             <p className="mt-2 text-slate-400">Detected after more quizzes</p>
           </div>
         </div>
@@ -59,8 +59,8 @@ export default function ProgressPage() {
 
           <p className="mt-4 text-slate-300">
             {completed
-              ? "Calculus I • Week 2: Derivative Basics"
-              : "Calculus I • Week 1: Limits and Continuity"}
+              ? "Calculus I â€¢ Week 2: Derivative Basics"
+              : "Calculus I â€¢ Week 1: Limits and Continuity"}
           </p>
         </section>
       </div>

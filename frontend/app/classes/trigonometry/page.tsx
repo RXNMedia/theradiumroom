@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { courses } from "@/data/courseData";
 
 const courseSlug = "trigonometry";

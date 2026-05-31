@@ -1,4 +1,4 @@
-type LessonSection = {
+﻿type LessonSection = {
   heading: string;
   body: string;
 };

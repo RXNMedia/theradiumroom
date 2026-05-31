@@ -1,10 +1,10 @@
-import TutorBox from "@/components/TutorBox";
+﻿import TutorBox from "@/components/TutorBox";
 
 export default function TutorPage() {
   return (
     <TutorBox
       title="AI Tutor"
-      subtitle="Calculus I • Week 9"
+      subtitle="Calculus I â€¢ Week 9"
       placeholder="Ask for help with this week's math topic..."
     />
   );

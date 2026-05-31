@@ -1,25 +1,13 @@
-export default function Page() {
+﻿import QuizSet from "@/components/QuizSet";
+import { defaultProblems } from "@/data/defaultProblems";
+
+export default function QuizPage() {
   return (
-    <main className="min-h-screen bg-slate-950 text-white p-10">
-      <div className="max-w-4xl mx-auto">
-        <p className="text-blue-400 font-semibold">Calculus III - Week 12</p>
-
-        <h1 className="text-5xl font-bold mt-2">
-          Quiz
-        </h1>
-
-        <p className="mt-4 text-slate-400 text-lg">
-          This is the Quiz page for Calculus III, Week 12.
-        </p>
-
-        <section className="mt-10 rounded-xl bg-slate-900 border border-slate-800 p-6">
-          <h2 className="text-2xl font-semibold">Coming Soon</h2>
-
-          <p className="mt-4 text-slate-300 leading-7">
-            We will add the full Calculus III Week 12 Quiz content here.
-          </p>
-        </section>
-      </div>
-    </main>
+    <QuizSet
+      title="Quiz"
+      subtitle="calculus-3 â€¢ Week 12"
+      storageKey="calculus-3-week-12"
+      problems={defaultProblems}
+    />
   );
 }

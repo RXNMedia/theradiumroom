@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useState } from "react";
 
@@ -29,7 +29,7 @@ export default function HomeworkSet({
       [id]: "Checking...",
     }));
 
-    const res = await fetch("http://localhost:8000/grade", {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/grade`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -45,8 +45,8 @@ export default function HomeworkSet({
     setResults((prev) => ({
       ...prev,
       [id]: data.correct
-        ? "✅ Correct!"
-        : "❌ Not quite. Try the hint or ask the tutor.",
+        ? "âœ… Correct!"
+        : "âŒ Not quite. Try the hint or ask the tutor.",
     }));
   }
 

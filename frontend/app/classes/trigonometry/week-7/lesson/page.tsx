@@ -1,10 +1,10 @@
-import LessonPageTemplate from "@/components/LessonPageTemplate";
+﻿import LessonPageTemplate from "@/components/LessonPageTemplate";
 
 export default function LessonPage() {
   return (
     <LessonPageTemplate
       title="Week 7 Lesson"
-      subtitle="Trigonometry • Week 7"
+      subtitle="Trigonometry â€¢ Week 7"
       intro="This lesson page is ready for course content."
       sections={[
         {

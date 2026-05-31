@@ -1,10 +1,10 @@
-import LessonPageTemplate from "@/components/LessonPageTemplate";
+﻿import LessonPageTemplate from "@/components/LessonPageTemplate";
 
 export default function LessonPage() {
   return (
     <LessonPageTemplate
       title="Week 10 Lesson"
-      subtitle="Differential Equations • Week 10"
+      subtitle="Differential Equations â€¢ Week 10"
       intro="This lesson page is ready for course content."
       sections={[
         {
