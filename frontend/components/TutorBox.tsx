@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 
@@ -25,9 +25,7 @@ export default function TutorBox({
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({
-          question
-        })
+        body: JSON.stringify({ question })
       });
 
       const data = await res.json();
@@ -40,30 +38,39 @@ export default function TutorBox({
   }
 
   return (
-    <main className="min-h-screen bg-slate-950 text-white p-10">
-      <div className="max-w-4xl mx-auto">
-        <p className="text-blue-400 font-semibold">{subtitle}</p>
+    <main className="rr-main">
+      <section className="rr-course-hero">
+        <p className="rr-kicker">{subtitle}</p>
+        <h1 className="rr-title small">{title}</h1>
+        <p className="rr-subtitle compact">
+          Ask for hints, explanations, or step-by-step help.
+        </p>
+      </section>
 
-        <h1 className="text-5xl font-bold mt-2">{title}</h1>
+      <section className="rr-tutor-wrap">
+        <div className="rr-tutor-card">
+          <label className="rr-tutor-label">Your Question</label>
 
-        <textarea
-          className="mt-8 w-full h-40 rounded-xl p-4 bg-white text-black placeholder-slate-500"
-          placeholder={placeholder}
-          value={question}
-          onChange={(e) => setQuestion(e.target.value)}
-        />
+          <textarea
+            className="rr-tutor-textarea"
+            placeholder={placeholder}
+            value={question}
+            onChange={(e) => setQuestion(e.target.value)}
+          />
 
-        <button
-          onClick={askTutor}
-          className="mt-4 rounded-xl bg-blue-500 px-5 py-3 font-semibold hover:bg-blue-400 transition"
-        >
-          {loading ? "Thinking..." : "Ask Tutor"}
-        </button>
-
-        <div className="mt-8 rounded-xl bg-slate-900 border border-slate-800 p-6 whitespace-pre-wrap">
-          {response || "Tutor response will appear here."}
+          <button onClick={askTutor} className="rr-button rr-tutor-button">
+            {loading ? "Thinking..." : "Ask Tutor"}
+          </button>
         </div>
-      </div>
+
+        <div className="rr-tutor-card">
+          <h2 className="rr-tutor-heading">Tutor Response</h2>
+
+          <div className="rr-tutor-response">
+            {response || "Your tutor response will appear here."}
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

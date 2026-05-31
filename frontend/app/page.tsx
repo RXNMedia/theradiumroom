@@ -1,57 +1,70 @@
-﻿import Link from "next/link";
+import Link from "next/link";
+
+const courses = [
+  ["College Algebra", "Foundations of algebraic thinking.", "64%", "/classes/algebra"],
+  ["Trigonometry", "Trig functions and identities.", "58%", "/classes/trigonometry"],
+  ["Calculus I", "Limits, derivatives, and applications.", "72%", "/classes/calculus-1"],
+  ["Linear Algebra", "Matrices, vectors, and transformations.", "42%", "/classes/linear-algebra"],
+  ["Differential Equations", "Rates of change and physics applications.", "30%", "/classes/differential-equations"],
+];
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-slate-950 text-white">
-      <div className="max-w-6xl mx-auto p-10">
-        <h1 className="text-5xl font-bold">
-          Physics Math Tutor
-        </h1>
-
-        <p className="text-slate-400 mt-4 text-xl">
-          Learn the mathematics required for a Physics Bachelor's Degree.
+    <main className="rr-main">
+      <section className="rr-hero">
+        <div className="rr-kicker">Welcome To</div>
+        <h1 className="rr-title">The Radium Room</h1>
+        <p className="rr-subtitle">
+          Master mathematics.
+          <br />
+          Build intuition.
+          <br />
+          Get help anytime.
         </p>
 
-        <Link
-          href="/classes"
-          className="inline-block mt-6 rounded-xl bg-blue-500 px-5 py-3 font-semibold hover:bg-blue-400 transition"
-        >
-          View Classes
-        </Link>
+        <div className="rr-actions">
+          <Link className="rr-button" href="/classes">Browse Classes</Link>
+          <Link className="rr-button secondary" href="/tutor">Ask the Tutor</Link>
+        </div>
+      </section>
 
-        <div className="mt-10 grid md:grid-cols-2 gap-6">
-          <div className="p-6 rounded-xl bg-slate-900">
-            <h2 className="text-2xl font-semibold">
-              Classes
-            </h2>
+      <section className="rr-content">
+        <div>
+          <h2 className="rr-section-title">My Classes</h2>
 
-            <ul className="mt-4 space-y-2">
-              <li>College Algebra</li>
-              <li>Trigonometry</li>
-              <li>Calculus I</li>
-              <li>Calculus II</li>
-              <li>Calculus III</li>
-              <li>Linear Algebra</li>
-              <li>Differential Equations</li>
-            </ul>
-          </div>
+          <div className="rr-grid">
+            {courses.map(([name, desc, progress, href]) => (
+              <Link key={name} href={href} className="rr-card">
+                <div className="rr-icon">*</div>
+                <h3>{name}</h3>
+                <p>{desc}</p>
 
-          <div className="p-6 rounded-xl bg-slate-900">
-            <h2 className="text-2xl font-semibold">
-              Features
-            </h2>
+                <div className="rr-progress">
+                  <span style={{ width: progress }} />
+                </div>
 
-            <ul className="mt-4 space-y-2">
-              <li>AI Tutor</li>
-              <li>Homework</li>
-              <li>Quizzes</li>
-              <li>Automatic Grading</li>
-              <li>Step-by-Step Hints</li>
-              <li>Progress Tracking</li>
-            </ul>
+                <div className="rr-progress-text">{progress}</div>
+              </Link>
+            ))}
           </div>
         </div>
-      </div>
+
+        <aside>
+          <div className="rr-card rr-sidebox">
+            <h3>Study Streak</h3>
+            <p style={{ fontSize: "48px", color: "#f7e4c6", margin: "18px 0 0" }}>
+              12
+            </p>
+            <p>days</p>
+          </div>
+
+          <div className="rr-card rr-sidebox">
+            <h3>Upcoming</h3>
+            <p>Calculus I - Week 1 Quiz</p>
+            <p>Practice limits and continuity.</p>
+          </div>
+        </aside>
+      </section>
     </main>
   );
 }

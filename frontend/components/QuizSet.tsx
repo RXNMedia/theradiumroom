@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 
@@ -93,7 +93,7 @@ export default function QuizSet({
 
               {results[problem.id] !== undefined && (
                 <div className="mt-4 rounded-xl bg-slate-950 border border-slate-800 p-4">
-                  {results[problem.id] ? "âœ… Correct" : "âŒ Incorrect"}
+                  {results[problem.id] ? "-orrect" : "-ncorrect"}
                 </div>
               )}
             </section>
@@ -116,3 +116,4 @@ export default function QuizSet({
     </main>
   );
 }
+

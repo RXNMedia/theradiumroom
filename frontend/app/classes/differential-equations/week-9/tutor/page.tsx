@@ -1,11 +1,12 @@
-﻿import TutorBox from "@/components/TutorBox";
+import TutorBox from "@/components/TutorBox";
 
 export default function TutorPage() {
   return (
     <TutorBox
       title="AI Tutor"
-      subtitle="Differential Equations â€¢ Week 9"
+      subtitle="Differential Equations -eek 9"
       placeholder="Ask for help with this week's math topic..."
     />
   );
 }
+

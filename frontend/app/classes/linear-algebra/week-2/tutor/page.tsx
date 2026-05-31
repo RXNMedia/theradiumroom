@@ -1,11 +1,12 @@
-﻿import TutorBox from "@/components/TutorBox";
+import TutorBox from "@/components/TutorBox";
 
 export default function TutorPage() {
   return (
     <TutorBox
       title="AI Tutor"
-      subtitle="Linear Algebra â€¢ Week 2"
+      subtitle="Linear Algebra -eek 2"
       placeholder="Ask for help with this week's math topic..."
     />
   );
 }
+

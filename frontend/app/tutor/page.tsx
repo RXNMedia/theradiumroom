@@ -1,4 +1,4 @@
-﻿import TutorBox from "@/components/TutorBox";
+import TutorBox from "@/components/TutorBox";
 
 export default function TutorPage() {
   return (
@@ -9,3 +9,4 @@ export default function TutorPage() {
     />
   );
 }
+

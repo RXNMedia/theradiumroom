@@ -1,4 +1,4 @@
-﻿type LessonSection = {
+type LessonSection = {
   heading: string;
   body: string;
 };
@@ -41,3 +41,4 @@ export default function LessonPageTemplate({
     </main>
   );
 }
+

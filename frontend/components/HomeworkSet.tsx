@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 
@@ -45,8 +45,8 @@ export default function HomeworkSet({
     setResults((prev) => ({
       ...prev,
       [id]: data.correct
-        ? "âœ… Correct!"
-        : "âŒ Not quite. Try the hint or ask the tutor.",
+        ? "-orrect!"
+        : "-ot quite. Try the hint or ask the tutor.",
     }));
   }
 
@@ -98,3 +98,4 @@ export default function HomeworkSet({
     </main>
   );
 }
+

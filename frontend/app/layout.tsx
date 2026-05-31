@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import "./globals.css";
@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Physics Math Tutor",
-  description: "AI-powered math tutor for physics students",
+  title: "The Radium Room",
+  description: "Master mathematics. Build intuition.",
 };
 
 export default function RootLayout({
@@ -35,3 +35,4 @@ export default function RootLayout({
     </html>
   );
 }
+

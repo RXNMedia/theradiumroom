@@ -1,10 +1,10 @@
-﻿import LessonPageTemplate from "@/components/LessonPageTemplate";
+import LessonPageTemplate from "@/components/LessonPageTemplate";
 
 export default function LessonPage() {
   return (
     <LessonPageTemplate
       title="Limits and Continuity"
-      subtitle="Calculus I â€¢ Week 1"
+      subtitle="Calculus I -eek 1"
       intro="This lesson introduces limits, one-sided limits, and continuity."
       sections={[
         {
@@ -17,9 +17,10 @@ export default function LessonPage() {
         },
         {
           heading: "What You Should Know",
-          body: "â€¢ A limit is about what a function approaches.\nâ€¢ 0 / 0 usually means simplify first.\nâ€¢ Factoring is often useful in limit problems.\nâ€¢ Continuity means the graph has no break at that point.",
+          body: "- limit is about what a function approaches.\n- / 0 usually means simplify first.\n-actoring is often useful in limit problems.\n-ontinuity means the graph has no break at that point.",
         },
       ]}
     />
   );
 }
+

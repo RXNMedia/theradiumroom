@@ -1,13 +1,14 @@
-﻿import QuizSet from "@/components/QuizSet";
+import QuizSet from "@/components/QuizSet";
 import { defaultProblems } from "@/data/defaultProblems";
 
 export default function QuizPage() {
   return (
     <QuizSet
       title="Quiz"
-      subtitle="differential-equations â€¢ Week 8"
+      subtitle="differential-equations -eek 8"
       storageKey="differential-equations-week-8"
       problems={defaultProblems}
     />
   );
 }
+

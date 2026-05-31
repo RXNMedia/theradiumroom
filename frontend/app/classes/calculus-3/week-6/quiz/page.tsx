@@ -1,13 +1,14 @@
-﻿import QuizSet from "@/components/QuizSet";
+import QuizSet from "@/components/QuizSet";
 import { defaultProblems } from "@/data/defaultProblems";
 
 export default function QuizPage() {
   return (
     <QuizSet
       title="Quiz"
-      subtitle="calculus-3 â€¢ Week 6"
+      subtitle="calculus-3 -eek 6"
       storageKey="calculus-3-week-6"
       problems={defaultProblems}
     />
   );
 }
+
