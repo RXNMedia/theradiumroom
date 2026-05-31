@@ -1,27 +1,19 @@
-import Link from "next/link";
+import LessonPageTemplate from "../../../../../components/LessonPageTemplate";
+import { calculus1Week1 } from "../../../../../data/calculus-1/week-1";
 
-export default function Navbar() {
+export default function LessonPage() {
   return (
-    <aside className="rr-sidebar">
-      <div className="rr-logo-small">THE</div>
-      <div className="rr-logo">
-        RADIUM
-        <br />
-        ROOM
-      </div>
-
-      <nav className="rr-nav">
-        <Link className="active" href="/">Home</Link>
-        <Link href="/classes">Classes</Link>
-        <Link href="/tutor">Tutor</Link>
-        <Link href="/progress">Progress</Link>
-      </nav>
-
-      <div className="rr-quote">
-        "Nothing in life is to be feared, it is only to be understood."
-        <br />
-        <span>- Marie Curie</span>
-      </div>
-    </aside>
+    <LessonPageTemplate
+      title={calculus1Week1.title}
+      subtitle={`${calculus1Week1.courseName} - Week ${calculus1Week1.week}`}
+      intro={calculus1Week1.intro}
+      sections={[
+        {
+          heading: "Learning Objectives",
+          body: calculus1Week1.objectives.map((item) => `- ${item}`).join("\n"),
+        },
+        ...calculus1Week1.sections,
+      ]}
+    />
   );
 }
