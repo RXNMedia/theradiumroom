@@ -1,24 +1,19 @@
-import LessonPageTemplate from "@/components/LessonPageTemplate";
+﻿import LessonPageTemplate from "../../../../../components/LessonPageTemplate";
+import { calculus1Week4 } from "../../../../../data/calculus-1/week-4";
 
 export default function LessonPage() {
   return (
     <LessonPageTemplate
-      title="Week 4 Lesson"
-      subtitle="Calculus I -eek 4"
-      intro="This lesson page is ready for course content."
+      title={calculus1Week4.title}
+      subtitle={`${calculus1Week4.courseName} - Week ${calculus1Week4.week}`}
+      intro={calculus1Week4.intro}
       sections={[
         {
-          heading: "Overview",
-          body: "This section will introduce the main concepts for Calculus I Week 4.",
+          heading: "Learning Objectives",
+          body: calculus1Week4.objectives.map((item) => `- ` + item).join("\n"),
+          type: "objectives" as const,
         },
-        {
-          heading: "Key Ideas",
-          body: "Important formulas, definitions, and worked examples will go here.",
-        },
-        {
-          heading: "Practice",
-          body: "After studying this lesson, continue to the homework and quiz pages.",
-        },
+        ...calculus1Week4.sections,
       ]}
     />
   );

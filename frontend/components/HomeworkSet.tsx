@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 
@@ -7,95 +7,127 @@ type Problem = {
   question: string;
   correctAnswer: string;
   hint: string;
+  difficulty?: "easy" | "medium" | "challenge";
 };
 
 export default function HomeworkSet({
   title,
   subtitle,
+  storageKey,
   problems,
 }: {
   title: string;
   subtitle: string;
+  storageKey?: string;
   problems: Problem[];
 }) {
   const [answers, setAnswers] = useState<Record<number, string>>({});
-  const [results, setResults] = useState<Record<number, string>>({});
+  const [results, setResults] = useState<Record<number, "correct" | "incorrect" | "checking">>({});
+  const [showHints, setShowHints] = useState<Record<number, boolean>>({});
 
   async function checkAnswer(id: number, correctAnswer: string) {
     const studentAnswer = answers[id] || "";
+    setResults((prev) => ({ ...prev, [id]: "checking" }));
 
-    setResults((prev) => ({
-      ...prev,
-      [id]: "Checking...",
-    }));
+    try {
+      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/grade`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ student_answer: studentAnswer, correct_answer: correctAnswer }),
+      });
+      const data = await res.json();
+      const verdict: "correct" | "incorrect" = data.correct ? "correct" : "incorrect";
+      setResults((prev) => ({ ...prev, [id]: verdict }));
 
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/grade`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        student_answer: studentAnswer,
-        correct_answer: correctAnswer,
-      }),
-    });
-
-    const data = await res.json();
-
-    setResults((prev) => ({
-      ...prev,
-      [id]: data.correct
-        ? "-orrect!"
-        : "-ot quite. Try the hint or ask the tutor.",
-    }));
+      if (storageKey && data.correct) {
+        try {
+          const raw = localStorage.getItem("radium-progress-v2");
+          const progress = raw ? JSON.parse(raw) : {};
+          const key = storageKey;
+          progress[key] = progress[key] || {};
+          progress[key].hwCorrect = (progress[key].hwCorrect || 0) + 1;
+          localStorage.setItem("radium-progress-v2", JSON.stringify(progress));
+        } catch {}
+      }
+    } catch {
+      setResults((prev) => ({ ...prev, [id]: "incorrect" }));
+    }
   }
 
+  function toggleHint(id: number) {
+    setShowHints((prev) => ({ ...prev, [id]: !prev[id] }));
+  }
+
+  const resultText: Record<string, string> = {
+    correct: "Correct!",
+    incorrect: "Not quite. Try again or ask the tutor.",
+    checking: "Checking...",
+  };
+
   return (
-    <main className="min-h-screen bg-slate-950 text-white p-10">
-      <div className="max-w-4xl mx-auto">
-        <p className="text-blue-400 font-semibold">{subtitle}</p>
+    <main className="rr-main">
+      <section className="rr-course-hero">
+        <p className="rr-kicker">{subtitle}</p>
+        <h1 className="rr-title small">{title}</h1>
+        <p className="rr-subtitle compact">
+          Check each answer individually. Use the hint if you get stuck, then ask the tutor.
+        </p>
+      </section>
 
-        <h1 className="text-4xl font-bold mt-2">{title}</h1>
+      <div className="rr-hw-content">
+        <div className="rr-hw-problems">
+          {problems.map((problem) => {
+            const status = results[problem.id];
+            return (
+              <div key={problem.id} className="rr-hw-problem">
+                <p className="rr-hw-problem-num">
+                  Problem {problem.id}
+                  {problem.difficulty ? ` · ${problem.difficulty}` : ""}
+                </p>
 
-        <div className="mt-8 space-y-6">
-          {problems.map((problem) => (
-            <section
-              key={problem.id}
-              className="rounded-xl bg-slate-900 border border-slate-800 p-6"
-            >
-              <h2 className="text-2xl font-semibold">Problem {problem.id}</h2>
+                <p className="rr-hw-question">{problem.question}</p>
 
-              <p className="mt-4 text-slate-300">{problem.question}</p>
+                {showHints[problem.id] && (
+                  <p className="rr-hw-hint">Hint: {problem.hint}</p>
+                )}
 
-              <p className="mt-3 text-slate-500">Hint: {problem.hint}</p>
+                <input
+                  className="rr-hw-input"
+                  placeholder="Enter your answer, e.g. 2x or x^2 + 1"
+                  value={answers[problem.id] || ""}
+                  onChange={(e) =>
+                    setAnswers((prev) => ({ ...prev, [problem.id]: e.target.value }))
+                  }
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") checkAnswer(problem.id, problem.correctAnswer);
+                  }}
+                />
 
-              <input
-                className="mt-6 w-full rounded-xl p-4 bg-white text-black placeholder-slate-500"
-                placeholder="Enter your answer, like 2x or x^2 + 1"
-                value={answers[problem.id] || ""}
-                onChange={(e) =>
-                  setAnswers((prev) => ({
-                    ...prev,
-                    [problem.id]: e.target.value,
-                  }))
-                }
-              />
+                <div className="rr-hw-actions">
+                  <button
+                    className="rr-button"
+                    onClick={() => checkAnswer(problem.id, problem.correctAnswer)}
+                  >
+                    Check Answer
+                  </button>
+                  <button
+                    className="rr-button-secondary"
+                    onClick={() => toggleHint(problem.id)}
+                  >
+                    {showHints[problem.id] ? "Hide Hint" : "Show Hint"}
+                  </button>
+                </div>
 
-              <button
-                onClick={() => checkAnswer(problem.id, problem.correctAnswer)}
-                className="mt-4 rounded-xl bg-blue-500 px-5 py-3 font-semibold hover:bg-blue-400 transition"
-              >
-                Check Answer
-              </button>
-
-              <div className="mt-6 rounded-xl bg-slate-950 border border-slate-800 p-4">
-                {results[problem.id] || "Your result will appear here."}
+                {status && (
+                  <div className={`rr-hw-result ${status === "checking" ? "pending" : status}`}>
+                    {resultText[status]}
+                  </div>
+                )}
               </div>
-            </section>
-          ))}
+            );
+          })}
         </div>
       </div>
     </main>
   );
 }
-

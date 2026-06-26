@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
 
@@ -7,6 +7,7 @@ type Problem = {
   question: string;
   correctAnswer: string;
   hint: string;
+  difficulty?: "easy" | "medium" | "challenge";
 };
 
 export default function QuizSet({
@@ -22,98 +23,128 @@ export default function QuizSet({
 }) {
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [results, setResults] = useState<Record<number, boolean>>({});
-  const [score, setScore] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [correctCount, setCorrectCount] = useState(0);
 
   async function submitQuiz() {
-    let correctCount = 0;
+    setSubmitting(true);
+    let correct = 0;
     const newResults: Record<number, boolean> = {};
 
     for (const problem of problems) {
-      const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/grade`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          student_answer: answers[problem.id] || "",
-          correct_answer: problem.correctAnswer,
-        }),
-      });
-
-      const data = await res.json();
-
-      newResults[problem.id] = data.correct;
-
-      if (data.correct) {
-        correctCount++;
+      try {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/grade`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            student_answer: answers[problem.id] || "",
+            correct_answer: problem.correctAnswer,
+          }),
+        });
+        const data = await res.json();
+        newResults[problem.id] = data.correct;
+        if (data.correct) correct++;
+      } catch {
+        newResults[problem.id] = false;
       }
     }
 
-    const finalScore = `${correctCount} / ${problems.length}`;
-
+    const scoreStr = `${correct}/${problems.length}`;
+    setCorrectCount(correct);
     setResults(newResults);
-    setScore(finalScore);
+    setSubmitted(true);
+    setSubmitting(false);
 
-    localStorage.setItem(`${storageKey}-quiz-score`, finalScore);
-    localStorage.setItem(`${storageKey}-completed`, "true");
+    try {
+      const raw = localStorage.getItem("radium-progress-v2");
+      const progress = raw ? JSON.parse(raw) : {};
+      progress[storageKey] = progress[storageKey] || {};
+      progress[storageKey].quizScore = scoreStr;
+      progress[storageKey].quizCorrect = correct;
+      progress[storageKey].quizTotal = problems.length;
+      progress[storageKey].quizCompleted = true;
+      progress[storageKey].quizPassed = correct / problems.length >= 0.8;
+      localStorage.setItem("radium-progress-v2", JSON.stringify(progress));
+    } catch {}
   }
 
+  function retake() {
+    setAnswers({});
+    setResults({});
+    setSubmitted(false);
+    setCorrectCount(0);
+  }
+
+  const pct = problems.length > 0 ? Math.round((correctCount / problems.length) * 100) : 0;
+  const passed = pct >= 80;
+
   return (
-    <main className="min-h-screen bg-slate-950 text-white p-10">
-      <div className="max-w-4xl mx-auto">
-        <p className="text-blue-400 font-semibold">{subtitle}</p>
-
-        <h1 className="text-4xl font-bold mt-2">{title}</h1>
-
-        <p className="mt-3 text-slate-400">
-          Answer each question, then submit for automatic grading.
+    <main className="rr-main">
+      <section className="rr-course-hero">
+        <p className="rr-kicker">{subtitle}</p>
+        <h1 className="rr-title small">{title}</h1>
+        <p className="rr-subtitle compact">
+          Answer every question, then submit for automatic grading. 80% or above passes.
         </p>
+      </section>
 
-        <div className="mt-8 space-y-6">
+      <div className="rr-quiz-content">
+        <div className="rr-quiz-problems">
           {problems.map((problem) => (
-            <section
-              key={problem.id}
-              className="rounded-xl bg-slate-900 border border-slate-800 p-6"
-            >
-              <h2 className="text-2xl font-semibold">Question {problem.id}</h2>
+            <div key={problem.id} className="rr-quiz-problem">
+              <p className="rr-quiz-problem-num">
+                Question {problem.id}
+                {problem.difficulty ? ` · ${problem.difficulty}` : ""}
+              </p>
 
-              <p className="mt-4 text-slate-300">{problem.question}</p>
+              <p className="rr-quiz-question">{problem.question}</p>
 
               <input
-                className="mt-6 w-full rounded-xl p-4 bg-white text-black placeholder-slate-500"
-                placeholder="Enter your answer, like 2x or x^2 + 1"
+                className="rr-hw-input"
+                placeholder="Enter your answer"
                 value={answers[problem.id] || ""}
+                disabled={submitted}
                 onChange={(e) =>
-                  setAnswers((prev) => ({
-                    ...prev,
-                    [problem.id]: e.target.value,
-                  }))
+                  setAnswers((prev) => ({ ...prev, [problem.id]: e.target.value }))
                 }
               />
 
-              {results[problem.id] !== undefined && (
-                <div className="mt-4 rounded-xl bg-slate-950 border border-slate-800 p-4">
-                  {results[problem.id] ? "-orrect" : "-ncorrect"}
+              {submitted && results[problem.id] !== undefined && (
+                <div className={`rr-quiz-result ${results[problem.id] ? "correct" : "incorrect"}`}>
+                  {results[problem.id] ? "Correct" : `Incorrect — correct answer: ${problem.correctAnswer}`}
                 </div>
               )}
-            </section>
+            </div>
           ))}
         </div>
 
-        <button
-          onClick={submitQuiz}
-          className="mt-8 rounded-xl bg-blue-500 px-5 py-3 font-semibold hover:bg-blue-400 transition"
-        >
-          Submit Quiz
-        </button>
-
-        {score && (
-          <div className="mt-6 rounded-xl bg-slate-900 border border-slate-800 p-6 text-2xl font-bold">
-            Score: {score}
+        {!submitted ? (
+          <div className="rr-quiz-submit-bar">
+            <button
+              className="rr-button"
+              onClick={submitQuiz}
+              disabled={submitting}
+              style={{ opacity: submitting ? 0.6 : 1 }}
+            >
+              {submitting ? "Grading..." : "Submit Quiz"}
+            </button>
+          </div>
+        ) : (
+          <div className="rr-score-box">
+            <div>
+              <div className="rr-score-number">{correctCount}/{problems.length}</div>
+              <div className="rr-score-label">{pct}% — {passed ? "Passed" : "Not yet passing"}</div>
+            </div>
+            <span className={`rr-pass-badge ${passed ? "pass" : "fail"}`}>
+              {passed ? "PASS" : "FAIL"}
+            </span>
+            <button className="rr-button-secondary" onClick={retake}>
+              Retake Quiz
+            </button>
           </div>
         )}
       </div>
     </main>
   );
 }
-

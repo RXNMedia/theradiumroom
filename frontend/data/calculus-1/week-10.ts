@@ -1,0 +1,100 @@
+import type { CourseWeek } from "../types";
+
+export const calculus1Week10: CourseWeek = {
+  courseSlug: "calculus-1",
+  courseName: "Calculus I",
+  week: 10,
+  title: "Introduction to Antiderivatives and Integration",
+  intro:
+    "The second half of calculus. If the derivative asks 'how fast is this changing?', the antiderivative asks 'what function was being differentiated?'. This week introduces antiderivatives, indefinite integrals, and the power rule for integration — setting the stage for the Fundamental Theorem of Calculus.",
+  objectives: [
+    "Define an antiderivative and the indefinite integral.",
+    "Explain why antiderivatives include a constant +C.",
+    "Apply the power rule for antiderivatives (reverse power rule).",
+    "Integrate sums and differences term by term.",
+    "Integrate constant multiples.",
+    "Use antiderivatives to find position from velocity and velocity from acceleration.",
+    "Apply initial conditions to determine the constant of integration.",
+  ],
+  sections: [
+    {
+      heading: "1. The Big Question: Going Backward",
+      body: "Differentiation asks: given f(x), what is f'(x)?\n\nAntidifferentiation asks: given f'(x), what is f(x)?\n\nIf f'(x) = 2x, then f(x) = x^2 works. But so does x^2 + 5, or x^2 - pi. All of these have derivative 2x.\n\nThis is why antiderivatives always include an arbitrary constant +C.",
+    },
+    {
+      heading: "2. The Indefinite Integral",
+      body: "The notation for the antiderivative is the indefinite integral:\n\n∫ f(x) dx = F(x) + C\n\nwhere F'(x) = f(x).\n\nThe integral sign ∫ is a stretched S (standing for sum). The dx indicates we are integrating with respect to x.\n\nf(x) is called the integrand.\nC is the constant of integration.",
+    },
+    {
+      heading: "3. The Power Rule for Integration",
+      body: "If n ≠ -1:\n∫ x^n dx = x^(n+1) / (n+1) + C\n\nIn words: increase the exponent by 1, then divide by the new exponent.\n\nExamples:\n∫ x^3 dx = x^4/4 + C\n∫ x^5 dx = x^6/6 + C\n∫ 1 dx = ∫ x^0 dx = x + C",
+    },
+    {
+      heading: "4. Constant Multiple and Sum Rules",
+      body: "∫ k*f(x) dx = k * ∫ f(x) dx  (constant pulls out)\n∫ [f(x) + g(x)] dx = ∫ f(x) dx + ∫ g(x) dx  (sum splits)\n\nExamples:\n∫ 5x^3 dx = 5 * x^4/4 + C = 5x^4/4 + C\n∫ (3x^2 + 2x + 1) dx = x^3 + x^2 + x + C",
+    },
+    {
+      heading: "5. Checking Antiderivatives by Differentiating",
+      body: "Always check: differentiate the answer and verify you get the integrand.\n\nExample:\n∫ (6x^2 - 4x + 7) dx = 2x^3 - 2x^2 + 7x + C\n\nCheck: d/dx [2x^3 - 2x^2 + 7x + C] = 6x^2 - 4x + 7. ✓",
+    },
+    {
+      heading: "6. Integrating Trig Functions",
+      body: "Since d/dx[sin(x)] = cos(x):\n∫ cos(x) dx = sin(x) + C\n\nSince d/dx[cos(x)] = -sin(x):\n∫ sin(x) dx = -cos(x) + C  (note the negative)\n\nSince d/dx[tan(x)] = sec^2(x):\n∫ sec^2(x) dx = tan(x) + C\n\nThese come directly from reading the derivative table backward.",
+    },
+    {
+      heading: "7. Integrating Power Functions with Negative and Fractional Exponents",
+      body: "The power rule works for all n ≠ -1.\n\n∫ x^(-2) dx = x^(-1) / (-1) + C = -1/x + C\n∫ x^(1/2) dx = x^(3/2) / (3/2) + C = (2/3)x^(3/2) + C\n∫ x^(-1/2) dx = x^(1/2) / (1/2) + C = 2*sqrt(x) + C\n\nVerify each by differentiating.",
+    },
+    {
+      heading: "8. Initial Value Problems",
+      body: "An initial condition determines which antiderivative is correct.\n\nExample:\nFind f(x) given f'(x) = 2x + 1 and f(0) = 3.\n\nIntegrate: f(x) = x^2 + x + C.\nApply f(0) = 3: 0 + 0 + C = 3, so C = 3.\n\nAnswer: f(x) = x^2 + x + 3.",
+    },
+    {
+      heading: "9. Physics: Velocity and Position",
+      body: "If a(t) is acceleration, then:\nv(t) = ∫ a(t) dt  (velocity is antiderivative of acceleration)\ns(t) = ∫ v(t) dt  (position is antiderivative of velocity)\n\nExample:\nA ball is thrown upward with v(0) = 20 m/s. Gravity gives a(t) = -10 m/s^2.\n\nv(t) = ∫ -10 dt = -10t + C. v(0)=20 → C=20.\nv(t) = -10t + 20.\n\ns(t) = ∫ (-10t + 20) dt = -5t^2 + 20t + C. s(0)=0 → C=0.\ns(t) = -5t^2 + 20t.",
+    },
+    {
+      heading: "10. Common Mistakes",
+      body: "- Forgetting the +C in indefinite integrals.\n- Dividing by (n+1) but leaving the exponent as n (not n+1).\n- Applying the power rule to n = -1. (∫ 1/x dx = ln|x| + C, not x^0.)\n- Integrating sin(x) as cos(x) instead of -cos(x).\n- Not applying an initial condition to find C when given one.",
+    },
+  ],
+  homework: [
+    { id: 1, question: "Find ∫ x^4 dx.", correctAnswer: "x^5/5 + C", hint: "Power rule: increase exponent by 1, divide by new exponent.", difficulty: "easy" },
+    { id: 2, question: "Find ∫ x^6 dx.", correctAnswer: "x^7/7 + C", hint: "Power rule.", difficulty: "easy" },
+    { id: 3, question: "Find ∫ 3 dx.", correctAnswer: "3x + C", hint: "Constant integrates to constant times x.", difficulty: "easy" },
+    { id: 4, question: "Find ∫ 5x^2 dx.", correctAnswer: "5x^3/3 + C", hint: "Constant multiple rule then power rule.", difficulty: "easy" },
+    { id: 5, question: "Find ∫ (x^2 + 3x) dx.", correctAnswer: "x^3/3 + 3x^2/2 + C", hint: "Integrate each term separately.", difficulty: "easy" },
+    { id: 6, question: "Find ∫ (4x^3 - 2x + 1) dx.", correctAnswer: "x^4 - x^2 + x + C", hint: "Term-by-term integration.", difficulty: "easy" },
+    { id: 7, question: "Find ∫ x^(-3) dx.", correctAnswer: "-1/(2x^2) + C", hint: "Power rule: x^(-2)/(-2). Write as -1/(2x^2).", difficulty: "medium" },
+    { id: 8, question: "Find ∫ x^(1/2) dx.", correctAnswer: "(2/3)*x^(3/2) + C", hint: "Power rule: x^(3/2) / (3/2) = (2/3)x^(3/2).", difficulty: "medium" },
+    { id: 9, question: "Find ∫ cos(x) dx.", correctAnswer: "sin(x) + C", hint: "The antiderivative of cos is sin.", difficulty: "easy" },
+    { id: 10, question: "Find ∫ sin(x) dx.", correctAnswer: "-cos(x) + C", hint: "The antiderivative of sin is -cos.", difficulty: "easy" },
+    { id: 11, question: "Find ∫ sec^2(x) dx.", correctAnswer: "tan(x) + C", hint: "The antiderivative of sec^2 is tan.", difficulty: "easy" },
+    { id: 12, question: "Find ∫ (x + 1/x^2) dx. Assume x > 0.", correctAnswer: "x^2/2 - 1/x + C", hint: "Write 1/x^2 as x^(-2) and use power rule.", difficulty: "medium" },
+    { id: 13, question: "Find ∫ (2x^3 - x^2 + x - 1) dx.", correctAnswer: "x^4/2 - x^3/3 + x^2/2 - x + C", hint: "Integrate each term.", difficulty: "medium" },
+    { id: 14, question: "Find ∫ 7x^6 dx.", correctAnswer: "x^7 + C", hint: "7 * x^7/7 = x^7.", difficulty: "easy" },
+    { id: 15, question: "Find f(x) given f'(x) = 3x^2 and f(0) = 5.", correctAnswer: "x^3 + 5", hint: "Integrate: f = x^3 + C. Use f(0)=5 to get C=5.", difficulty: "medium" },
+    { id: 16, question: "Find f(x) given f'(x) = 2x - 1 and f(1) = 0.", correctAnswer: "x^2 - x", hint: "f = x^2 - x + C. f(1)=1-1+C=0, so C=0.", difficulty: "medium" },
+    { id: 17, question: "Find f(x) given f'(x) = cos(x) and f(0) = 2.", correctAnswer: "sin(x) + 2", hint: "∫cos(x)dx = sin(x) + C. sin(0)+C=2, C=2.", difficulty: "medium" },
+    { id: 18, question: "A ball has a(t) = -10 m/s^2 and v(0) = 15 m/s. Find v(t).", correctAnswer: "-10t + 15", hint: "v(t) = ∫-10 dt = -10t + C. v(0)=15.", difficulty: "medium" },
+    { id: 19, question: "Using v(t) = -10t + 15 from Problem 18 and s(0) = 0, find s(t).", correctAnswer: "-5t^2 + 15t", hint: "s(t) = ∫(-10t+15)dt = -5t^2+15t+C. s(0)=0.", difficulty: "medium" },
+    { id: 20, question: "When does the ball from Problem 18 reach its highest point?", correctAnswer: "3/2", hint: "Set v(t) = -10t+15 = 0. t = 3/2 seconds.", difficulty: "medium" },
+    { id: 21, question: "Find ∫ (sqrt(x) + 1/sqrt(x)) dx.", correctAnswer: "(2/3)x^(3/2) + 2*sqrt(x) + C", hint: "sqrt(x) = x^(1/2) and 1/sqrt(x) = x^(-1/2).", difficulty: "medium" },
+    { id: 22, question: "Find ∫ 12x^11 dx.", correctAnswer: "x^12 + C", hint: "12 * x^12/12 = x^12.", difficulty: "easy" },
+    { id: 23, question: "Find f(x) given f'(x) = 6x^2 - 4x and f(2) = 3.", correctAnswer: "2x^3 - 2x^2 - 5", hint: "f = 2x^3 - 2x^2 + C. f(2)=16-8+C=3, C=-5.", difficulty: "medium" },
+    { id: 24, question: "Find ∫ (x^2 - 1)(x + 1) dx by expanding first.", correctAnswer: "x^4/4 + x^3/3 - x^2/2 - x + C", hint: "Expand: x^3 + x^2 - x - 1, then integrate.", difficulty: "medium" },
+    { id: 25, question: "Find ∫ (3x - 2)^2 dx by expanding first.", correctAnswer: "3x^3 - 6x^2 + 4x + C", hint: "Expand: 9x^2 - 12x + 4, then integrate.", difficulty: "medium" },
+  ],
+  quiz: [
+    { id: 1, question: "Find ∫ x^5 dx.", correctAnswer: "x^6/6 + C", hint: "Power rule: add 1 to exponent, divide.", difficulty: "easy" },
+    { id: 2, question: "Find ∫ (2x + 3) dx.", correctAnswer: "x^2 + 3x + C", hint: "Integrate term by term.", difficulty: "easy" },
+    { id: 3, question: "Find ∫ x^(-2) dx.", correctAnswer: "-x^(-1) + C", hint: "Power rule: x^(-1)/(-1).", difficulty: "medium" },
+    { id: 4, question: "Find ∫ cos(x) dx.", correctAnswer: "sin(x) + C", hint: "Standard trig antiderivative.", difficulty: "easy" },
+    { id: 5, question: "Find f(x) if f'(x) = 4x^3 and f(0) = -2.", correctAnswer: "x^4 - 2", hint: "∫4x^3 dx = x^4 + C. Apply f(0)=-2.", difficulty: "medium" },
+    { id: 6, question: "Find ∫ (x^3 - 2x^2 + x) dx.", correctAnswer: "x^4/4 - 2x^3/3 + x^2/2 + C", hint: "Integrate each term.", difficulty: "medium" },
+    { id: 7, question: "Find ∫ sqrt(x) dx.", correctAnswer: "(2/3)*x^(3/2) + C", hint: "x^(1/2) integrates to x^(3/2)/(3/2).", difficulty: "medium" },
+    { id: 8, question: "An object has a(t) = 6t and v(0) = 2. Find v(t).", correctAnswer: "3t^2 + 2", hint: "v = ∫6t dt = 3t^2 + C. Apply v(0)=2.", difficulty: "medium" },
+    { id: 9, question: "Find ∫ (5x^4 + 3x^2 - 2) dx.", correctAnswer: "x^5 + x^3 - 2x + C", hint: "Term-by-term integration.", difficulty: "easy" },
+    { id: 10, question: "Find ∫ sin(x) dx.", correctAnswer: "-cos(x) + C", hint: "The antiderivative of sin is -cos.", difficulty: "easy" },
+  ],
+};

@@ -1,11 +1,11 @@
-import QuizSet from "@/components/QuizSet";
+﻿import QuizSet from "@/components/QuizSet";
 import { defaultProblems } from "@/data/defaultProblems";
 
 export default function QuizPage() {
   return (
     <QuizSet
       title="Quiz"
-      subtitle="differential-equations -eek 4"
+      subtitle="differential-equations - Week 4"
       storageKey="differential-equations-week-4"
       problems={defaultProblems}
     />

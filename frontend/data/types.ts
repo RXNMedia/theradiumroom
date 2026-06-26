@@ -3,11 +3,13 @@ export type Problem = {
   question: string;
   correctAnswer: string;
   hint: string;
+  difficulty?: "easy" | "medium" | "challenge";
 };
 
 export type LessonSection = {
   heading: string;
   body: string;
+  type?: "objectives" | "concept" | "example" | "warning" | "physics" | "summary" | "practice";
 };
 
 export type CourseWeek = {

@@ -1,11 +1,11 @@
-import QuizSet from "@/components/QuizSet";
+﻿import QuizSet from "@/components/QuizSet";
 import { defaultProblems } from "@/data/defaultProblems";
 
 export default function QuizPage() {
   return (
     <QuizSet
       title="Quiz"
-      subtitle="linear-algebra -eek 4"
+      subtitle="linear-algebra - Week 4"
       storageKey="linear-algebra-week-4"
       problems={defaultProblems}
     />

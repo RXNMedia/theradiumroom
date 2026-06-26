@@ -6,6 +6,7 @@ export default function HomeworkPage() {
     <HomeworkSet
       title="Homework"
       subtitle={`${calculus1Week1.courseName} - Week ${calculus1Week1.week}`}
+      storageKey={`${calculus1Week1.courseSlug}-week-${calculus1Week1.week}`}
       problems={calculus1Week1.homework}
     />
   );

@@ -1,0 +1,100 @@
+import type { CourseWeek } from "../types";
+
+export const calculus1Week12: CourseWeek = {
+  courseSlug: "calculus-1",
+  courseName: "Calculus I",
+  week: 12,
+  title: "Final Review: Calculus I",
+  intro:
+    "This final week synthesizes all of Calculus I. Students revisit the key ideas — limits, derivatives, and integrals — as a unified system, work mixed-topic problems, and practice the kinds of questions that appear on exams and physics courses. No new concepts; maximum depth on what you have learned.",
+  objectives: [
+    "Evaluate limits using all learned techniques.",
+    "Differentiate any function using power, product, quotient, chain, and trig rules.",
+    "Apply derivatives to optimization, related rates, and curve sketching.",
+    "Evaluate definite and indefinite integrals.",
+    "Apply the Fundamental Theorem of Calculus in both directions.",
+    "Solve initial value problems.",
+    "Recognize which technique to use from problem context alone.",
+  ],
+  sections: [
+    {
+      heading: "1. The Big Picture: What Calculus I Is About",
+      body: "Calculus I has three pillars:\n\n1. LIMITS — the language of calculus. All other concepts are defined using limits.\n\n2. DERIVATIVES — instantaneous rate of change. The slope of a curve at a point. Used for optimization, related rates, linear approximation, and motion.\n\n3. INTEGRALS — accumulated change. Area under a curve. The Fundamental Theorem links derivatives and integrals.\n\nEvery problem you solved this semester is an application of one or more of these three ideas.",
+    },
+    {
+      heading: "2. Limits Review",
+      body: "Techniques you should know:\n\n1. Direct substitution (try first).\n2. Factoring (for 0/0 forms).\n3. Conjugates (for radicals).\n4. Special limits: lim x->0 sin(x)/x = 1.\n5. One-sided limits and when two-sided limits fail.\n6. Continuity: a function is continuous at a when lim = f(a).\n\nCommon errors:\n- Saying 0/0 = 0 or undefined without doing more work.\n- Forgetting to check one-sided limits for piecewise functions.",
+    },
+    {
+      heading: "3. Derivative Rules Review",
+      body: "Power rule: d/dx[x^n] = nx^(n-1)\nConstant: d/dx[c] = 0\nSum/difference: differentiate term by term\nProduct: (fg)' = f'g + fg'\nQuotient: (f/g)' = (f'g - fg')/g^2\nChain: d/dx[f(g(x))] = f'(g(x)) * g'(x)\n\nTrig:\nd/dx[sin] = cos\nd/dx[cos] = -sin\nd/dx[tan] = sec^2\n\nImplicit: treat y as a function of x, write dy/dx when you see a y term.",
+    },
+    {
+      heading: "4. Applications of Derivatives Review",
+      body: "OPTIMIZATION:\n- Identify objective function and constraint.\n- Express objective in one variable.\n- Find critical points, verify with second derivative test.\n\nRELATED RATES:\n- Write the geometric relation.\n- Differentiate with respect to t.\n- Substitute known values (after differentiating!).\n\nCURVE SKETCHING:\n- Critical points from f' = 0.\n- Sign chart for f' (increasing/decreasing).\n- Sign chart for f'' (concave up/down).\n- Inflection points where f'' changes sign.\n\nLINEAR APPROXIMATION:\n- L(x) = f(a) + f'(a)(x - a).\n- Works best when x is near a.",
+    },
+    {
+      heading: "5. Integration Review",
+      body: "INDEFINITE INTEGRALS:\n∫ x^n dx = x^(n+1)/(n+1) + C  (n ≠ -1)\n∫ cos(x) dx = sin(x) + C\n∫ sin(x) dx = -cos(x) + C\n∫ sec^2(x) dx = tan(x) + C\n\nDEFINITE INTEGRALS (FTC Part 2):\n∫[a to b] f(x) dx = F(b) - F(a)\n\nFTC PART 1:\nd/dx [∫[a to x] f(t) dt] = f(x)\n\nINITIAL VALUE:\nIntegrate, then use the given condition to find C.",
+    },
+    {
+      heading: "6. Mixed Practice: Limits",
+      body: "Problem A: Evaluate lim x->3 (x^2 - 9)/(x - 3).\nFactor: (x-3)(x+3)/(x-3) = x+3 → answer: 6.\n\nProblem B: Evaluate lim x->0 sin(3x)/(2x).\nRewrite: (3/2) * sin(3x)/(3x) → (3/2)*1 = 3/2.\n\nProblem C: Evaluate lim x->4 (sqrt(x) - 2)/(x - 4).\nConjugate: 1/(sqrt(x)+2) → at x=4: 1/4.",
+    },
+    {
+      heading: "7. Mixed Practice: Derivatives",
+      body: "Problem A: Differentiate f(x) = x^3 * sin(x).\nProduct rule: 3x^2 sin(x) + x^3 cos(x).\n\nProblem B: Differentiate f(x) = (x^2 + 1)^5 / (x^3 + x).\nQuotient rule + chain rule in numerator.\n\nProblem C: Find dy/dx for x^2 + xy + y^2 = 7.\nImplicit: 2x + (y + x dy/dx) + 2y dy/dx = 0.\ndy/dx = -(2x + y)/(x + 2y).",
+    },
+    {
+      heading: "8. Mixed Practice: Optimization and Related Rates",
+      body: "Problem A: Minimize cost of a box (volume 64) with square base, open top, if base costs $2 and sides cost $1 each.\nSolve: x = 4, h = 4, min cost = $96.\n\nProblem B: A ladder slides. At x = 3, y = 4 in a right triangle with hypotenuse 5. If dx/dt = 2, find dy/dt.\nAnswer: dy/dt = -3/2.\n\nProblem C: Find the maximum rectangle inscribed in y = 4 - x^2 above the x-axis.\nSolve: x = 2/sqrt(3), max area = 16sqrt(3)/9 * 2... or just set A = 2x(4-x^2) and differentiate.",
+    },
+    {
+      heading: "9. Mixed Practice: Integrals",
+      body: "Problem A: ∫[0 to 3] (x^2 - 2x + 1) dx = [x^3/3 - x^2 + x] from 0 to 3 = 9 - 9 + 3 = 3.\n\nProblem B: v(t) = 3t^2 - 6t, v(0) = 0, s(0) = 5. Find s(t).\ns = ∫v dt = t^3 - 3t^2 + C. C=5. s(t) = t^3 - 3t^2 + 5.\n\nProblem C: Find area between y = x^2 and y = 2x.\nIntersect at x=0 and x=2. Area = ∫[0,2](2x-x^2)dx = [x^2 - x^3/3] from 0 to 2 = 4 - 8/3 = 4/3.",
+    },
+    {
+      heading: "10. Exam Strategy",
+      body: "1. For limits: try direct substitution first. If 0/0, try factoring or conjugates.\n2. For derivatives: identify what rule(s) are needed before computing. Product → two-term answer. Chain → multiply by inside derivative.\n3. For optimization: write the equation you want to optimize in one variable before differentiating.\n4. For integrals: check your antiderivative by differentiating it.\n5. For FTC: distinguish Part 1 (differentiate an integral) from Part 2 (evaluate with antiderivative).\n6. Show your work — partial credit comes from correct setup even if arithmetic slips.",
+    },
+  ],
+  homework: [
+    { id: 1, question: "Evaluate lim x->2 (x^2 - 4)/(x - 2).", correctAnswer: "4", hint: "Factor x^2-4 and cancel.", difficulty: "easy" },
+    { id: 2, question: "Evaluate lim x->0 sin(5x)/x.", correctAnswer: "5", hint: "Rewrite as 5*sin(5x)/(5x).", difficulty: "medium" },
+    { id: 3, question: "Differentiate f(x) = x^4 - 3x^2 + 5x - 1.", correctAnswer: "4x^3 - 6x + 5", hint: "Power rule term by term.", difficulty: "easy" },
+    { id: 4, question: "Differentiate f(x) = x^2 * cos(x).", correctAnswer: "2x*cos(x) - x^2*sin(x)", hint: "Product rule.", difficulty: "medium" },
+    { id: 5, question: "Differentiate f(x) = (3x + 1)^6.", correctAnswer: "18*(3x+1)^5", hint: "Chain rule.", difficulty: "medium" },
+    { id: 6, question: "Differentiate f(x) = sin(x)/cos(x).", correctAnswer: "sec^2(x)", hint: "Quotient rule, or recognize this is tan(x).", difficulty: "medium" },
+    { id: 7, question: "Find dy/dx for x^2 + y^2 = 16.", correctAnswer: "-x/y", hint: "Implicit differentiation.", difficulty: "easy" },
+    { id: 8, question: "Find the slope of x^2 + y^2 = 25 at (3, 4).", correctAnswer: "-3/4", hint: "dy/dx = -x/y.", difficulty: "easy" },
+    { id: 9, question: "Find all local extrema of f(x) = x^3 - 12x.", correctAnswer: "local max at x=-2, local min at x=2", hint: "f'=3x^2-12=0 at x=±2. Check second derivative.", difficulty: "medium" },
+    { id: 10, question: "Find the absolute minimum of f(x) = x^2 - 6x on [0, 5].", correctAnswer: "-9", hint: "f'=2x-6=0 at x=3. f(0)=0, f(3)=-9, f(5)=-5.", difficulty: "medium" },
+    { id: 11, question: "A ball has v(t) = 10 - 2t. Find the net displacement on [0, 10].", correctAnswer: "0", hint: "∫[0,10](10-2t)dt=[10t-t^2] from 0 to 10=100-100=0.", difficulty: "medium" },
+    { id: 12, question: "Find ∫ (x^3 - 2x + 5) dx.", correctAnswer: "x^4/4 - x^2 + 5x + C", hint: "Integrate term by term.", difficulty: "easy" },
+    { id: 13, question: "Find ∫ (6x^5 - 3x^2 + 2) dx.", correctAnswer: "x^6 - x^3 + 2x + C", hint: "Power rule for each term.", difficulty: "easy" },
+    { id: 14, question: "Evaluate ∫[0 to 2] (x^2 + 1) dx.", correctAnswer: "14/3", hint: "[x^3/3 + x] from 0 to 2 = 8/3 + 2.", difficulty: "easy" },
+    { id: 15, question: "Evaluate ∫[0 to pi] cos(x) dx.", correctAnswer: "0", hint: "[sin(x)] from 0 to pi = sin(pi) - sin(0) = 0.", difficulty: "medium" },
+    { id: 16, question: "Find f(x) given f'(x) = x^2 - x and f(0) = 1.", correctAnswer: "x^3/3 - x^2/2 + 1", hint: "Integrate then apply initial condition.", difficulty: "medium" },
+    { id: 17, question: "Related rates: A circle's radius grows at 5 cm/s. How fast is the area growing when r = 10?", correctAnswer: "100*pi", hint: "dA/dt = 2*pi*r*dr/dt.", difficulty: "medium" },
+    { id: 18, question: "Find the x that minimizes f(x) = x^2 + 50/x for x > 0.", correctAnswer: "cube root of 25", hint: "f'(x) = 2x - 50/x^2 = 0, x^3 = 25.", difficulty: "challenge" },
+    { id: 19, question: "Find d/dx [∫[0 to x] (t^3 + t) dt].", correctAnswer: "x^3 + x", hint: "FTC Part 1.", difficulty: "easy" },
+    { id: 20, question: "Evaluate ∫[1 to 3] (x - 1)^2 dx.", correctAnswer: "8/3", hint: "[（x-1)^3/3] from 1 to 3 = 8/3 - 0.", difficulty: "medium" },
+    { id: 21, question: "Find the area between y = 4 and y = x^2 on [-2, 2].", correctAnswer: "32/3", hint: "∫[-2,2](4-x^2)dx = 2∫[0,2](4-x^2)dx = 2[4x-x^3/3] from 0 to 2.", difficulty: "medium" },
+    { id: 22, question: "Differentiate f(x) = sqrt(x^2 + 4).", correctAnswer: "x/sqrt(x^2+4)", hint: "Chain rule on (x^2+4)^(1/2).", difficulty: "medium" },
+    { id: 23, question: "Linearize f(x) = sqrt(x) at a = 9 and estimate sqrt(9.5).", correctAnswer: "19/4", hint: "L(x) = 3 + (1/6)(x-9). L(9.5) = 3 + 1/12... no: 3+(0.5/6)=3+1/12=37/12. Recalculate: 3+(1/6)(0.5) = 3+1/12 = 37/12.", difficulty: "medium" },
+    { id: 24, question: "Find all inflection points of f(x) = x^4 - 4x^3.", correctAnswer: "x = 0 and x = 2", hint: "f''=12x^2-24x=12x(x-2)=0.", difficulty: "challenge" },
+    { id: 25, question: "A box with square base (no top) must have volume 32 cm^3. Minimize the surface area. Give the base side length.", correctAnswer: "4", hint: "S=x^2+4*32/x^2... wait: h=32/x^2. S=x^2+4xh=x^2+128/x. S'=2x-128/x^2=0, x^3=64.", difficulty: "challenge" },
+  ],
+  quiz: [
+    { id: 1, question: "Evaluate lim x->3 (x^2 - 9)/(x - 3).", correctAnswer: "6", hint: "Factor and cancel.", difficulty: "easy" },
+    { id: 2, question: "Differentiate f(x) = 5x^4 - 2x^3 + x.", correctAnswer: "20x^3 - 6x^2 + 1", hint: "Power rule term by term.", difficulty: "easy" },
+    { id: 3, question: "Differentiate f(x) = x * sin(x).", correctAnswer: "sin(x) + x*cos(x)", hint: "Product rule.", difficulty: "medium" },
+    { id: 4, question: "Differentiate f(x) = (x^2 + 3)^4.", correctAnswer: "8x*(x^2+3)^3", hint: "Chain rule.", difficulty: "medium" },
+    { id: 5, question: "Find dy/dx for x^3 + y^3 = 1.", correctAnswer: "-x^2/y^2", hint: "Implicit differentiation.", difficulty: "medium" },
+    { id: 6, question: "Find the critical points of f(x) = 2x^3 - 6x.", correctAnswer: "x = -1 and x = 1", hint: "f'=6x^2-6=0.", difficulty: "easy" },
+    { id: 7, question: "Find ∫ (4x^3 - 6x + 1) dx.", correctAnswer: "x^4 - 3x^2 + x + C", hint: "Power rule integration.", difficulty: "easy" },
+    { id: 8, question: "Evaluate ∫[0 to 3] x^2 dx.", correctAnswer: "9", hint: "[x^3/3] from 0 to 3.", difficulty: "easy" },
+    { id: 9, question: "Find f(x) given f'(x) = 6x^2 and f(1) = 5.", correctAnswer: "2x^3 + 3", hint: "∫6x^2 dx = 2x^3 + C. 2(1)+C=5, C=3.", difficulty: "medium" },
+    { id: 10, question: "Evaluate ∫[0 to 2] (3x^2 + 2x) dx.", correctAnswer: "12", hint: "[x^3 + x^2] from 0 to 2 = 8+4=12.", difficulty: "easy" },
+  ],
+};

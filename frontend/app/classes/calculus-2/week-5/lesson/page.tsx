@@ -1,10 +1,10 @@
-import LessonPageTemplate from "@/components/LessonPageTemplate";
+﻿import LessonPageTemplate from "@/components/LessonPageTemplate";
 
 export default function LessonPage() {
   return (
     <LessonPageTemplate
       title="Week 5 Lesson"
-      subtitle="Calculus II -eek 5"
+      subtitle="Calculus II - Week 5"
       intro="This lesson page is ready for course content."
       sections={[
         {

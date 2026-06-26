@@ -371,3 +371,380 @@ body > main:not(.rr-main) h2 {
   border-radius: 16px;
   padding: 20px;
 }
+
+/* Lesson pages */
+.rr-lesson-content {
+  padding: 40px 60px;
+  max-width: 900px;
+}
+
+.rr-lesson-intro {
+  color: #b9a89a;
+  font-size: 18px;
+  line-height: 1.75;
+  margin: 16px 0 36px;
+  max-width: 780px;
+}
+
+.rr-lesson-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.rr-lesson-section {
+  background: rgba(27,18,18,.94);
+  border: 1px solid #3a241c;
+  border-radius: 18px;
+  padding: 28px 32px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.22);
+}
+
+.rr-lesson-section h2 {
+  color: #e6c08b;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  margin: 0 0 14px;
+}
+
+.rr-lesson-body {
+  color: #d4c5b4;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  font-size: 15px;
+}
+
+.rr-lesson-objectives {
+  background: rgba(139,30,63,.08);
+  border: 1px solid #5a1024;
+}
+
+.rr-lesson-objectives h2 {
+  color: #c85a6a;
+}
+
+.rr-lesson-objectives .rr-lesson-body {
+  color: #f7f1e8;
+}
+
+/* Homework pages */
+.rr-hw-content {
+  padding: 40px 60px;
+  max-width: 860px;
+}
+
+.rr-hw-intro {
+  color: #b9a89a;
+  font-size: 16px;
+  margin: 12px 0 30px;
+}
+
+.rr-hw-problems {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.rr-hw-problem {
+  background: rgba(27,18,18,.94);
+  border: 1px solid #3a241c;
+  border-radius: 18px;
+  padding: 26px 30px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.2);
+}
+
+.rr-hw-problem-num {
+  color: #c85a6a;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  margin: 0 0 8px;
+}
+
+.rr-hw-problem h2 {
+  color: #f7e4c6;
+  font-size: 18px;
+  margin: 0 0 10px;
+  font-family: Georgia, serif;
+}
+
+.rr-hw-question {
+  color: #d4c5b4;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.rr-hw-hint {
+  color: #8a7a6e;
+  font-size: 13px;
+  font-style: italic;
+  margin-bottom: 18px;
+}
+
+.rr-hw-input {
+  width: 100%;
+  border-radius: 12px;
+  padding: 14px 18px;
+  background: #f7f1e8;
+  color: #120b0b;
+  border: 2px solid transparent;
+  font-size: 15px;
+  outline: none;
+  transition: border-color .15s;
+}
+
+.rr-hw-input:focus {
+  border-color: #8b1e3f;
+}
+
+.rr-hw-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.rr-hw-result {
+  margin-top: 14px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.rr-hw-result.correct {
+  background: rgba(34,80,40,.25);
+  border: 1px solid #2d6a35;
+  color: #6fcf7f;
+}
+
+.rr-hw-result.incorrect {
+  background: rgba(139,30,63,.18);
+  border: 1px solid #8b1e3f;
+  color: #e87a8a;
+}
+
+.rr-hw-result.pending {
+  background: rgba(27,18,18,.5);
+  border: 1px solid #3a241c;
+  color: #8a7a6e;
+}
+
+/* Quiz pages */
+.rr-quiz-content {
+  padding: 40px 60px;
+  max-width: 860px;
+}
+
+.rr-quiz-intro {
+  color: #b9a89a;
+  font-size: 16px;
+  margin: 12px 0 30px;
+}
+
+.rr-quiz-problems {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.rr-quiz-problem {
+  background: rgba(27,18,18,.94);
+  border: 1px solid #3a241c;
+  border-radius: 18px;
+  padding: 26px 30px;
+}
+
+.rr-quiz-problem-num {
+  color: #c85a6a;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  margin: 0 0 8px;
+}
+
+.rr-quiz-problem h2 {
+  color: #f7e4c6;
+  font-size: 18px;
+  margin: 0 0 14px;
+  font-family: Georgia, serif;
+}
+
+.rr-quiz-question {
+  color: #d4c5b4;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.rr-quiz-result {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.rr-quiz-result.correct {
+  background: rgba(34,80,40,.25);
+  border: 1px solid #2d6a35;
+  color: #6fcf7f;
+}
+
+.rr-quiz-result.incorrect {
+  background: rgba(139,30,63,.18);
+  border: 1px solid #8b1e3f;
+  color: #e87a8a;
+}
+
+.rr-quiz-submit-bar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 36px;
+  flex-wrap: wrap;
+}
+
+.rr-score-box {
+  background: rgba(27,18,18,.94);
+  border: 1px solid #3a241c;
+  border-radius: 18px;
+  padding: 28px 36px;
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.rr-score-number {
+  font-family: Georgia, serif;
+  font-size: 52px;
+  color: #e6c08b;
+  line-height: 1;
+}
+
+.rr-score-label {
+  color: #b9a89a;
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+.rr-pass-badge {
+  padding: 8px 20px;
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.rr-pass-badge.pass {
+  background: rgba(34,80,40,.35);
+  border: 1px solid #2d6a35;
+  color: #6fcf7f;
+}
+
+.rr-pass-badge.fail {
+  background: rgba(139,30,63,.25);
+  border: 1px solid #8b1e3f;
+  color: #e87a8a;
+}
+
+/* Progress page */
+.rr-progress-content {
+  padding: 40px 60px;
+}
+
+.rr-progress-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 32px;
+}
+
+.rr-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.rr-stat-card {
+  background: rgba(27,18,18,.94);
+  border: 1px solid #3a241c;
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.rr-stat-card h3 {
+  color: #e6c08b;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+
+.rr-stat-number {
+  font-family: Georgia, serif;
+  font-size: 42px;
+  color: #f7e4c6;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.rr-stat-sub {
+  color: #8a7a6e;
+  font-size: 13px;
+}
+
+.rr-score-row {
+  background: rgba(27,18,18,.94);
+  border: 1px solid #3a241c;
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.rr-score-row-label {
+  color: #d4c5b4;
+  font-size: 15px;
+}
+
+.rr-score-row-value {
+  color: #e6c08b;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.rr-reset-btn {
+  background: transparent;
+  border: 1px solid #8b1e3f;
+  color: #e87a8a;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 24px;
+  transition: background .15s;
+}
+
+.rr-reset-btn:hover {
+  background: rgba(139,30,63,.2);
+}
+
+.rr-button-secondary {
+  padding: 12px 22px;
+  border-radius: 10px;
+  border: 1px solid #3a241c;
+  background: rgba(58,36,28,.35);
+  color: #f7f1e8;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color .15s;
+}
+
+.rr-button-secondary:hover {
+  border-color: #e6c08b;
+}

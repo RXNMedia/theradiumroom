@@ -3,35 +3,33 @@ import { courses } from "@/data/courseData";
 
 export default function ClassesPage() {
   return (
-    <main className="min-h-screen bg-slate-950 text-white p-10">
-      <div className="max-w-6xl mx-auto">
-        <p className="text-blue-400 font-semibold">Courses</p>
-
-        <h1 className="text-5xl font-bold mt-2">Classes</h1>
-
-        <p className="mt-4 text-slate-400 text-lg">
+    <main className="rr-main">
+      <section className="rr-course-hero">
+        <p className="rr-kicker">Curriculum</p>
+        <h1 className="rr-title small">Classes</h1>
+        <p className="rr-subtitle compact">
           Choose a course to view lessons, homework, quizzes, and tutor help.
         </p>
+      </section>
 
-        <div className="mt-10 grid md:grid-cols-2 gap-6">
+      <section className="rr-course-content">
+        <div className="rr-course-grid">
           {courses.map((course) => (
             <Link
               key={course.slug}
               href={`/classes/${course.slug}`}
-              className="rounded-xl bg-slate-900 border border-slate-800 p-6 hover:bg-slate-800 transition"
+              className="rr-week-card"
             >
-              <h2 className="text-2xl font-semibold">{course.name}</h2>
-
-              <p className="mt-3 text-slate-400">{course.description}</p>
-
-              <p className="mt-4 text-blue-400 font-semibold">
-                View syllabus →
-              </p>
+              <p className="rr-week-label">Course</p>
+              <h2>{course.name}</h2>
+              <p className="rr-week-desc">{course.description}</p>
+              <div className="rr-week-actions">
+                <span className="primary">View Syllabus</span>
+              </div>
             </Link>
           ))}
         </div>
-      </div>
+      </section>
     </main>
   );
 }
-

@@ -1,6 +1,7 @@
 type LessonSection = {
   heading: string;
   body: string;
+  type?: "objectives" | "concept" | "example" | "warning" | "physics" | "summary" | "practice";
 };
 
 export default function LessonPageTemplate({
@@ -15,25 +16,22 @@ export default function LessonPageTemplate({
   sections: LessonSection[];
 }) {
   return (
-    <main className="min-h-screen bg-slate-950 text-white p-10">
-      <div className="max-w-4xl mx-auto">
-        <p className="text-blue-400 font-semibold">{subtitle}</p>
+    <main className="rr-main">
+      <section className="rr-course-hero">
+        <p className="rr-kicker">{subtitle}</p>
+        <h1 className="rr-title small">{title}</h1>
+        <p className="rr-subtitle compact">{intro}</p>
+      </section>
 
-        <h1 className="text-5xl font-bold mt-2">{title}</h1>
-
-        <p className="mt-4 text-slate-400 text-lg">{intro}</p>
-
-        <div className="mt-10 space-y-6">
+      <div className="rr-lesson-content">
+        <div className="rr-lesson-sections">
           {sections.map((section, index) => (
             <section
               key={index}
-              className="rounded-xl bg-slate-900 border border-slate-800 p-6"
+              className={`rr-lesson-section${section.type === "objectives" ? " rr-lesson-objectives" : ""}`}
             >
-              <h2 className="text-2xl font-semibold">{section.heading}</h2>
-
-              <p className="mt-4 text-slate-300 leading-7 whitespace-pre-wrap">
-                {section.body}
-              </p>
+              <h2>{section.heading}</h2>
+              <p className="rr-lesson-body">{section.body}</p>
             </section>
           ))}
         </div>
@@ -41,4 +39,3 @@ export default function LessonPageTemplate({
     </main>
   );
 }
-

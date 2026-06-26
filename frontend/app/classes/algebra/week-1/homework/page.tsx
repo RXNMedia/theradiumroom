@@ -1,11 +1,11 @@
-import HomeworkSet from "@/components/HomeworkSet";
+﻿import HomeworkSet from "@/components/HomeworkSet";
 import { defaultProblems } from "@/data/defaultProblems";
 
 export default function HomeworkPage() {
   return (
     <HomeworkSet
       title="Homework"
-      subtitle="algebra -eek 1"
+      subtitle="algebra - Week 1"
       problems={defaultProblems}
     />
   );

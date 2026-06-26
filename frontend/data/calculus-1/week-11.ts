@@ -1,0 +1,100 @@
+import type { CourseWeek } from "../types";
+
+export const calculus1Week11: CourseWeek = {
+  courseSlug: "calculus-1",
+  courseName: "Calculus I",
+  week: 11,
+  title: "The Definite Integral and the Fundamental Theorem of Calculus",
+  intro:
+    "The definite integral computes the signed area between a curve and the x-axis over an interval. The Fundamental Theorem of Calculus is one of the greatest results in mathematics: it reveals that differentiation and integration are inverse operations, turning area calculations into algebraic ones.",
+  objectives: [
+    "Interpret the definite integral as signed area.",
+    "Use Riemann sums to approximate definite integrals.",
+    "State both parts of the Fundamental Theorem of Calculus.",
+    "Evaluate definite integrals using antiderivatives.",
+    "Use the FTC Part 1 to differentiate an integral with a variable upper limit.",
+    "Compute net displacement and total distance from velocity.",
+    "Interpret negative area and signed area in context.",
+  ],
+  sections: [
+    {
+      heading: "1. The Area Problem",
+      body: "Finding the area under a curve is hard because the curve is not straight.\n\nThe approach: divide the interval [a, b] into n thin rectangles, approximate the area of each rectangle, then sum them all.\n\nA Riemann sum is:\nS_n = sum[i=1 to n] f(x_i) * Delta_x\n\nwhere Delta_x = (b - a)/n and x_i is a sample point in each subinterval.\n\nAs n → infinity, the sum becomes exact.",
+    },
+    {
+      heading: "2. The Definite Integral",
+      body: "The definite integral is the limit of Riemann sums:\n\n∫[a to b] f(x) dx = lim[n→∞] sum[i=1 to n] f(x_i) Delta_x\n\nGeometrically: it is the net signed area between f(x) and the x-axis from a to b.\n\n- Area above the x-axis counts positive.\n- Area below the x-axis counts negative.",
+    },
+    {
+      heading: "3. Properties of Definite Integrals",
+      body: "∫[a to b] c dx = c(b - a)  (integral of a constant)\n∫[a to b] [f + g] dx = ∫f dx + ∫g dx  (linearity)\n∫[a to b] c*f dx = c * ∫[a to b] f dx  (constant factor)\n∫[a to a] f dx = 0  (same endpoints)\n∫[b to a] f dx = -∫[a to b] f dx  (reverse limits)\n∫[a to b] f dx + ∫[b to c] f dx = ∫[a to c] f dx  (additivity)",
+    },
+    {
+      heading: "4. The Fundamental Theorem of Calculus — Part 2",
+      body: "If F is any antiderivative of f (meaning F' = f), then:\n\n∫[a to b] f(x) dx = F(b) - F(a)\n\nWe write F(b) - F(a) as [F(x)] from a to b.\n\nExample:\n∫[1 to 3] x^2 dx = [x^3/3] from 1 to 3 = 27/3 - 1/3 = 26/3.",
+    },
+    {
+      heading: "5. More Definite Integral Examples",
+      body: "Example 1:\n∫[0 to 2] (3x^2 + 1) dx = [x^3 + x] from 0 to 2 = (8 + 2) - (0) = 10.\n\nExample 2:\n∫[0 to pi] sin(x) dx = [-cos(x)] from 0 to pi = (-cos(pi)) - (-cos(0)) = 1 + 1 = 2.\n\nExample 3:\n∫[1 to 4] sqrt(x) dx = [(2/3)x^(3/2)] from 1 to 4 = (2/3)(8) - (2/3)(1) = 16/3 - 2/3 = 14/3.",
+    },
+    {
+      heading: "6. The Fundamental Theorem of Calculus — Part 1",
+      body: "If g(x) = ∫[a to x] f(t) dt, then g'(x) = f(x).\n\nIn words: the derivative of an integral (with variable upper limit) is just the integrand evaluated at x.\n\nExamples:\nd/dx ∫[0 to x] t^3 dt = x^3\nd/dx ∫[1 to x] cos(t) dt = cos(x)\n\nWith chain rule:\nd/dx ∫[0 to x^2] sin(t) dt = sin(x^2) * 2x",
+    },
+    {
+      heading: "7. Net Displacement vs. Total Distance",
+      body: "If v(t) is velocity:\n\nNet displacement = ∫[a to b] v(t) dt  (signed, can be zero if you return)\n\nTotal distance = ∫[a to b] |v(t)| dt  (always positive)\n\nTo compute total distance: find where v changes sign, split the integral at those points, and add absolute values.\n\nExample:\nv(t) = t - 2 on [0, 4].\nNet displacement = ∫[0 to 4] (t-2) dt = [t^2/2 - 2t] from 0 to 4 = (8-8) - 0 = 0.\nTotal distance = ∫[0 to 2] (2-t) dt + ∫[2 to 4] (t-2) dt = 2 + 2 = 4.",
+    },
+    {
+      heading: "8. Area Between Curves Preview",
+      body: "If f(x) >= g(x) on [a, b], the area between the curves is:\n∫[a to b] [f(x) - g(x)] dx\n\nExample:\nArea between y = x^2 and y = x on [0, 1].\nOn [0,1]: x >= x^2.\n∫[0 to 1] (x - x^2) dx = [x^2/2 - x^3/3] from 0 to 1 = 1/2 - 1/3 = 1/6.",
+    },
+    {
+      heading: "9. Physics: Work Done by a Variable Force",
+      body: "If force F(x) varies with position x, the work done from x=a to x=b is:\nW = ∫[a to b] F(x) dx\n\nExample:\nA spring force is F(x) = kx (Hooke's Law). Work to compress the spring from 0 to d:\nW = ∫[0 to d] kx dx = k * d^2/2.\n\nFor k=200 N/m and d=0.1 m:\nW = 200 * 0.01/2 = 1 joule.",
+    },
+    {
+      heading: "10. Common Mistakes",
+      body: "- Forgetting to subtract F(a) — writing just F(b) without the lower limit.\n- Mixing up FTC Part 1 (differentiate an integral) and Part 2 (evaluate a definite integral).\n- Confusing net displacement and total distance when velocity goes negative.\n- Dropping the absolute value when computing total distance.\n- Forgetting the chain rule in FTC Part 1 when the upper limit is not just x.",
+    },
+  ],
+  homework: [
+    { id: 1, question: "Evaluate ∫[0 to 2] x dx.", correctAnswer: "2", hint: "[x^2/2] from 0 to 2 = 2 - 0.", difficulty: "easy" },
+    { id: 2, question: "Evaluate ∫[1 to 3] x^2 dx.", correctAnswer: "26/3", hint: "[x^3/3] from 1 to 3 = 9 - 1/3.", difficulty: "easy" },
+    { id: 3, question: "Evaluate ∫[0 to 1] (2x + 1) dx.", correctAnswer: "2", hint: "[x^2 + x] from 0 to 1 = 1 + 1 = 2.", difficulty: "easy" },
+    { id: 4, question: "Evaluate ∫[0 to pi/2] cos(x) dx.", correctAnswer: "1", hint: "[sin(x)] from 0 to pi/2 = 1 - 0.", difficulty: "easy" },
+    { id: 5, question: "Evaluate ∫[0 to pi] sin(x) dx.", correctAnswer: "2", hint: "[-cos(x)] from 0 to pi = 1 + 1 = 2.", difficulty: "easy" },
+    { id: 6, question: "Evaluate ∫[1 to 4] sqrt(x) dx.", correctAnswer: "14/3", hint: "[(2/3)x^(3/2)] from 1 to 4 = 16/3 - 2/3.", difficulty: "medium" },
+    { id: 7, question: "Evaluate ∫[-1 to 1] x^3 dx.", correctAnswer: "0", hint: "x^3 is odd; integral over symmetric interval is 0.", difficulty: "medium" },
+    { id: 8, question: "Evaluate ∫[0 to 2] (x^3 - x) dx.", correctAnswer: "2", hint: "[x^4/4 - x^2/2] from 0 to 2 = 4 - 2 = 2.", difficulty: "medium" },
+    { id: 9, question: "Evaluate ∫[0 to 1] x^4 dx.", correctAnswer: "1/5", hint: "[x^5/5] from 0 to 1 = 1/5.", difficulty: "easy" },
+    { id: 10, question: "Evaluate ∫[0 to 3] 5 dx.", correctAnswer: "15", hint: "Integral of a constant: 5*(3-0)=15.", difficulty: "easy" },
+    { id: 11, question: "Evaluate ∫[1 to 2] (3x^2 + 2x) dx.", correctAnswer: "10", hint: "[x^3 + x^2] from 1 to 2 = (8+4)-(1+1)=10.", difficulty: "medium" },
+    { id: 12, question: "Find d/dx [∫[0 to x] t^5 dt].", correctAnswer: "x^5", hint: "FTC Part 1: differentiate to get the integrand at t=x.", difficulty: "easy" },
+    { id: 13, question: "Find d/dx [∫[0 to x] sin(t^2) dt].", correctAnswer: "sin(x^2)", hint: "FTC Part 1.", difficulty: "easy" },
+    { id: 14, question: "Find d/dx [∫[1 to x^2] t^3 dt].", correctAnswer: "2x * x^6", hint: "FTC Part 1 + chain rule: (x^2)^3 * 2x.", difficulty: "medium" },
+    { id: 15, question: "If v(t) = 2t - 4 on [0, 4], find the net displacement.", correctAnswer: "0", hint: "∫[0 to 4] (2t-4) dt = [t^2 - 4t] from 0 to 4 = 16-16=0.", difficulty: "medium" },
+    { id: 16, question: "Find the total distance traveled for v(t) = 2t-4 on [0,4].", correctAnswer: "8", hint: "v = 0 at t=2. ∫[0,2]|v|dt + ∫[2,4]|v|dt = 4+4.", difficulty: "medium" },
+    { id: 17, question: "Evaluate ∫[0 to 2] x^3 dx.", correctAnswer: "4", hint: "[x^4/4] from 0 to 2 = 16/4 = 4.", difficulty: "easy" },
+    { id: 18, question: "Evaluate ∫[-2 to 2] (x^2 + 1) dx.", correctAnswer: "28/3", hint: "[x^3/3 + x] from -2 to 2. Even function trick: 2*(8/3+2)=28/3.", difficulty: "medium" },
+    { id: 19, question: "Find the area between y = x^2 and y = x on [0, 1].", correctAnswer: "1/6", hint: "∫[0,1] (x - x^2) dx = [x^2/2 - x^3/3] from 0 to 1.", difficulty: "medium" },
+    { id: 20, question: "Find the area between y = x and y = x^3 on [0, 1].", correctAnswer: "1/4", hint: "∫[0,1](x - x^3)dx = [x^2/2 - x^4/4] from 0 to 1 = 1/2 - 1/4.", difficulty: "medium" },
+    { id: 21, question: "Evaluate ∫[0 to pi/2] 2cos(x) dx.", correctAnswer: "2", hint: "[2sin(x)] from 0 to pi/2 = 2-0.", difficulty: "easy" },
+    { id: 22, question: "A spring (k=100 N/m) is compressed 0.2 m. Find the work done.", correctAnswer: "2", hint: "W = ∫[0 to 0.2] 100x dx = [50x^2] from 0 to 0.2 = 50(0.04) = 2 J.", difficulty: "medium" },
+    { id: 23, question: "Evaluate ∫[0 to 1] (1 - x^2) dx.", correctAnswer: "2/3", hint: "[x - x^3/3] from 0 to 1 = 1 - 1/3.", difficulty: "easy" },
+    { id: 24, question: "Evaluate ∫[1 to e] (1/x) dx. (Answer in terms of e or ln.)", correctAnswer: "1", hint: "∫(1/x)dx = ln|x|. [ln(x)] from 1 to e = ln(e)-ln(1)=1-0=1.", difficulty: "challenge" },
+    { id: 25, question: "Evaluate ∫[0 to 4] |x - 2| dx.", correctAnswer: "4", hint: "Split at x=2: ∫[0,2](2-x)dx + ∫[2,4](x-2)dx = 2+2=4.", difficulty: "challenge" },
+  ],
+  quiz: [
+    { id: 1, question: "Evaluate ∫[0 to 3] x^2 dx.", correctAnswer: "9", hint: "[x^3/3] from 0 to 3 = 27/3.", difficulty: "easy" },
+    { id: 2, question: "Evaluate ∫[1 to 2] (4x - 1) dx.", correctAnswer: "5", hint: "[2x^2 - x] from 1 to 2 = (8-2)-(2-1) = 5.", difficulty: "easy" },
+    { id: 3, question: "Evaluate ∫[0 to pi/2] sin(x) dx.", correctAnswer: "1", hint: "[-cos(x)] from 0 to pi/2 = 0-(-1)=1.", difficulty: "easy" },
+    { id: 4, question: "Find d/dx [∫[0 to x] (t^2 + 1) dt].", correctAnswer: "x^2 + 1", hint: "FTC Part 1.", difficulty: "easy" },
+    { id: 5, question: "Evaluate ∫[0 to 2] x^4 dx.", correctAnswer: "32/5", hint: "[x^5/5] from 0 to 2 = 32/5.", difficulty: "medium" },
+    { id: 6, question: "Find the net displacement for v(t) = t^2 - 4 on [0, 3].", correctAnswer: "-3", hint: "∫[0,3](t^2-4)dt = [t^3/3-4t] from 0 to 3 = 9-12=-3.", difficulty: "medium" },
+    { id: 7, question: "State FTC Part 2 in words.", correctAnswer: "the definite integral equals F(b) minus F(a) where F is an antiderivative", hint: "It connects antiderivatives to definite integrals.", difficulty: "easy" },
+    { id: 8, question: "Evaluate ∫[0 to 1] (3x^2 - 2x + 1) dx.", correctAnswer: "1", hint: "[x^3 - x^2 + x] from 0 to 1 = 1-1+1=1.", difficulty: "medium" },
+    { id: 9, question: "Find d/dx [∫[0 to x^3] sqrt(t) dt].", correctAnswer: "3x^2 * x^(3/2)", hint: "FTC Part 1 + chain rule: (x^3)^(1/2) * 3x^2 = x^(3/2)*3x^2.", difficulty: "challenge" },
+    { id: 10, question: "Find the area between y=1 and y=x^2 on [-1,1].", correctAnswer: "4/3", hint: "∫[-1,1](1-x^2)dx = [x - x^3/3] from -1 to 1 = 4/3.", difficulty: "medium" },
+  ],
+};

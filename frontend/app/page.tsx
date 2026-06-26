@@ -1,12 +1,5 @@
 import Link from "next/link";
-
-const courses = [
-  ["College Algebra", "Foundations of algebraic thinking.", "64%", "/classes/algebra"],
-  ["Trigonometry", "Trig functions and identities.", "58%", "/classes/trigonometry"],
-  ["Calculus I", "Limits, derivatives, and applications.", "72%", "/classes/calculus-1"],
-  ["Linear Algebra", "Matrices, vectors, and transformations.", "42%", "/classes/linear-algebra"],
-  ["Differential Equations", "Rates of change and physics applications.", "30%", "/classes/differential-equations"],
-];
+import { courses } from "@/data/courseData";
 
 export default function Home() {
   return (
@@ -33,17 +26,11 @@ export default function Home() {
           <h2 className="rr-section-title">My Classes</h2>
 
           <div className="rr-grid">
-            {courses.map(([name, desc, progress, href]) => (
-              <Link key={name} href={href} className="rr-card">
+            {courses.map((course) => (
+              <Link key={course.slug} href={`/classes/${course.slug}`} className="rr-card">
                 <div className="rr-icon">*</div>
-                <h3>{name}</h3>
-                <p>{desc}</p>
-
-                <div className="rr-progress">
-                  <span style={{ width: progress }} />
-                </div>
-
-                <div className="rr-progress-text">{progress}</div>
+                <h3>{course.name}</h3>
+                <p>{course.description}</p>
               </Link>
             ))}
           </div>
@@ -51,17 +38,21 @@ export default function Home() {
 
         <aside>
           <div className="rr-card rr-sidebox">
-            <h3>Study Streak</h3>
-            <p style={{ fontSize: "48px", color: "#f7e4c6", margin: "18px 0 0" }}>
-              12
-            </p>
-            <p>days</p>
+            <h3>Get Started</h3>
+            <p>Pick a course and open Week 1 to begin.</p>
+            <div style={{ marginTop: 16 }}>
+              <Link href="/classes/calculus-1" className="rr-button" style={{ display: "inline-block", fontSize: 14 }}>
+                Start Calculus I
+              </Link>
+            </div>
           </div>
 
           <div className="rr-card rr-sidebox">
             <h3>Upcoming</h3>
-            <p>Calculus I - Week 1 Quiz</p>
-            <p>Practice limits and continuity.</p>
+            <p>Calculus I - Week 1: Limits and Continuity</p>
+            <p style={{ marginTop: 8, color: "#8a7a6e", fontSize: 13 }}>
+              Complete the lesson, homework, and quiz to track your progress.
+            </p>
           </div>
         </aside>
       </section>
