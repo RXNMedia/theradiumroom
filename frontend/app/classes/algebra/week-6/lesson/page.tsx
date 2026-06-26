@@ -1,24 +1,19 @@
-﻿import LessonPageTemplate from "@/components/LessonPageTemplate";
+﻿import LessonPageTemplate from "../../../../../components/LessonPageTemplate";
+import { algebraWeek6 } from "../../../../../data/algebra/week-6";
 
 export default function LessonPage() {
   return (
     <LessonPageTemplate
-      title="Week 6 Lesson"
-      subtitle="College Algebra - Week 6"
-      intro="This lesson page is ready for course content."
+      title={algebraWeek6.title}
+      subtitle={`${algebraWeek6.courseName} - Week ${algebraWeek6.week}`}
+      intro={algebraWeek6.intro}
       sections={[
         {
-          heading: "Overview",
-          body: "This section will introduce the main concepts for College Algebra Week 6.",
+          heading: "Learning Objectives",
+          body: algebraWeek6.objectives.map((item) => "- " + item).join("\n"),
+          type: "objectives" as const,
         },
-        {
-          heading: "Key Ideas",
-          body: "Important formulas, definitions, and worked examples will go here.",
-        },
-        {
-          heading: "Practice",
-          body: "After studying this lesson, continue to the homework and quiz pages.",
-        },
+        ...algebraWeek6.sections,
       ]}
     />
   );

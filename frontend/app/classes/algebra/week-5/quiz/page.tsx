@@ -1,13 +1,13 @@
-﻿import QuizSet from "@/components/QuizSet";
-import { defaultProblems } from "@/data/defaultProblems";
+﻿import QuizSet from "../../../../../components/QuizSet";
+import { algebraWeek5 } from "../../../../../data/algebra/week-5";
 
 export default function QuizPage() {
   return (
     <QuizSet
       title="Quiz"
-      subtitle="algebra - Week 5"
-      storageKey="algebra-week-5"
-      problems={defaultProblems}
+      subtitle={`${algebraWeek5.courseName} - Week ${algebraWeek5.week}`}
+      storageKey={`${algebraWeek5.courseSlug}-week-${algebraWeek5.week}`}
+      problems={algebraWeek5.quiz}
     />
   );
 }

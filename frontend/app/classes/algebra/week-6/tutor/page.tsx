@@ -1,11 +1,13 @@
-﻿import TutorBox from "@/components/TutorBox";
+﻿import TutorBox from "../../../../../components/TutorBox";
+import { algebraWeek6 } from "../../../../../data/algebra/week-6";
 
 export default function TutorPage() {
   return (
     <TutorBox
-      title="AI Tutor"
-      subtitle="College Algebra - Week 6"
-      placeholder="Ask for help with this week's math topic..."
+      title={`${algebraWeek6.title} Tutor`}
+      subtitle={`${algebraWeek6.courseName} - Week ${algebraWeek6.week}`}
+      topicContext={`${algebraWeek6.courseName} Week ${algebraWeek6.week}: ${algebraWeek6.title}. ${algebraWeek6.intro}`}
+      placeholder="Ask for help with this week's algebra topics..."
     />
   );
 }

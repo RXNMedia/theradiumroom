@@ -14,6 +14,20 @@ import { calculus1Week10 } from "./calculus-1/week-10";
 import { calculus1Week11 } from "./calculus-1/week-11";
 import { calculus1Week12 } from "./calculus-1/week-12";
 
+// College Algebra
+import { algebraWeek1 } from "./algebra/week-1";
+import { algebraWeek2 } from "./algebra/week-2";
+import { algebraWeek3 } from "./algebra/week-3";
+import { algebraWeek4 } from "./algebra/week-4";
+import { algebraWeek5 } from "./algebra/week-5";
+import { algebraWeek6 } from "./algebra/week-6";
+import { algebraWeek7 } from "./algebra/week-7";
+import { algebraWeek8 } from "./algebra/week-8";
+import { algebraWeek9 } from "./algebra/week-9";
+import { algebraWeek10 } from "./algebra/week-10";
+import { algebraWeek11 } from "./algebra/week-11";
+import { algebraWeek12 } from "./algebra/week-12";
+
 const registry: Record<string, Record<number, CourseWeek>> = {
   "calculus-1": {
     1: calculus1Week1,
@@ -28,6 +42,20 @@ const registry: Record<string, Record<number, CourseWeek>> = {
     10: calculus1Week10,
     11: calculus1Week11,
     12: calculus1Week12,
+  },
+  "algebra": {
+    1: algebraWeek1,
+    2: algebraWeek2,
+    3: algebraWeek3,
+    4: algebraWeek4,
+    5: algebraWeek5,
+    6: algebraWeek6,
+    7: algebraWeek7,
+    8: algebraWeek8,
+    9: algebraWeek9,
+    10: algebraWeek10,
+    11: algebraWeek11,
+    12: algebraWeek12,
   },
 };
 
