@@ -1,5 +1,19 @@
 import type { CourseWeek } from "./types";
 
+// Pre-Calculus
+import { precalculusWeek1 } from "./precalculus/week-1";
+import { precalculusWeek2 } from "./precalculus/week-2";
+import { precalculusWeek3 } from "./precalculus/week-3";
+import { precalculusWeek4 } from "./precalculus/week-4";
+import { precalculusWeek5 } from "./precalculus/week-5";
+import { precalculusWeek6 } from "./precalculus/week-6";
+import { precalculusWeek7 } from "./precalculus/week-7";
+import { precalculusWeek8 } from "./precalculus/week-8";
+import { precalculusWeek9 } from "./precalculus/week-9";
+import { precalculusWeek10 } from "./precalculus/week-10";
+import { precalculusWeek11 } from "./precalculus/week-11";
+import { precalculusWeek12 } from "./precalculus/week-12";
+
 // Calculus I
 import { calculus1Week1 } from "./calculus-1/week-1";
 import { calculus1Week2 } from "./calculus-1/week-2";
@@ -29,6 +43,20 @@ import { algebraWeek11 } from "./algebra/week-11";
 import { algebraWeek12 } from "./algebra/week-12";
 
 const registry: Record<string, Record<number, CourseWeek>> = {
+  "precalculus": {
+    1: precalculusWeek1,
+    2: precalculusWeek2,
+    3: precalculusWeek3,
+    4: precalculusWeek4,
+    5: precalculusWeek5,
+    6: precalculusWeek6,
+    7: precalculusWeek7,
+    8: precalculusWeek8,
+    9: precalculusWeek9,
+    10: precalculusWeek10,
+    11: precalculusWeek11,
+    12: precalculusWeek12,
+  },
   "calculus-1": {
     1: calculus1Week1,
     2: calculus1Week2,

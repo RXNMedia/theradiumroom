@@ -1,5 +1,24 @@
 export const courses = [
   {
+    slug: "precalculus",
+    name: "Pre-Calculus",
+    description: "Master functions, conics, trigonometry, and limits to prepare for Calculus I.",
+    weeks: [
+      "Functions and Their Graphs",
+      "Polynomial Functions",
+      "Rational Functions",
+      "Exponential Functions",
+      "Logarithmic Functions",
+      "Systems of Equations and Matrices",
+      "Conic Sections: Circles and Parabolas",
+      "Conic Sections: Ellipses and Hyperbolas",
+      "Right Triangle Trigonometry",
+      "The Unit Circle and Trig Functions",
+      "Trigonometric Identities and Equations",
+      "Limits Preview and Calculus Readiness",
+    ],
+  },
+  {
     slug: "algebra",
     name: "College Algebra",
     description: "Build the algebra foundation needed for physics and higher math.",
